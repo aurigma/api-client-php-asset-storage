@@ -92,6 +92,9 @@ class FontsApi
         'fontsCopy' => [
             'application/json',
         ],
+        'fontsCopyFolder' => [
+            'application/json',
+        ],
         'fontsCreate' => [
             'multipart/form-data',
         ],
@@ -2547,6 +2550,465 @@ class FontsApi
     }
 
     /**
+     * Operation fontsCopyFolder
+     *
+     * Copies the specified folder.
+     *
+     * @param  string $id Folder identifier. (required)
+     * @param  string $path Desired path. (optional)
+     * @param  string $name Desired name. (optional)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
+     * @param  int $tenant_id Tenant ID. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['fontsCopyFolder'] to see the possible values for this operation
+     *
+     * @throws \Aurigma\AssetStorage\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Aurigma\AssetStorage\Model\FolderDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto
+     */
+    public function fontsCopyFolder($id, $path = null, $name = null, $strategy = null, $tenant_id = null, string $contentType = self::contentTypes['fontsCopyFolder'][0])
+    {
+        list($response) = $this->fontsCopyFolderWithHttpInfo($id, $path, $name, $strategy, $tenant_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation fontsCopyFolderWithHttpInfo
+     *
+     * Copies the specified folder.
+     *
+     * @param  string $id Folder identifier. (required)
+     * @param  string $path Desired path. (optional)
+     * @param  string $name Desired name. (optional)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
+     * @param  int $tenant_id Tenant ID. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['fontsCopyFolder'] to see the possible values for this operation
+     *
+     * @throws \Aurigma\AssetStorage\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Aurigma\AssetStorage\Model\FolderDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function fontsCopyFolderWithHttpInfo($id, $path = null, $name = null, $strategy = null, $tenant_id = null, string $contentType = self::contentTypes['fontsCopyFolder'][0])
+    {
+        $request = $this->fontsCopyFolderRequest($id, $path, $name, $strategy, $tenant_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 201:
+                    if ('\Aurigma\AssetStorage\Model\FolderDto' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Aurigma\AssetStorage\Model\FolderDto' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Aurigma\AssetStorage\Model\FolderDto', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Aurigma\AssetStorage\Model\ProblemDetails' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Aurigma\AssetStorage\Model\ProblemDetails' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Aurigma\AssetStorage\Model\ProblemDetails', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 409:
+                    if ('\Aurigma\AssetStorage\Model\ConflictDto' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Aurigma\AssetStorage\Model\ConflictDto' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Aurigma\AssetStorage\Model\ConflictDto', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Aurigma\AssetStorage\Model\FolderDto';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 201:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Aurigma\AssetStorage\Model\FolderDto',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Aurigma\AssetStorage\Model\ProblemDetails',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Aurigma\AssetStorage\Model\ConflictDto',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation fontsCopyFolderAsync
+     *
+     * Copies the specified folder.
+     *
+     * @param  string $id Folder identifier. (required)
+     * @param  string $path Desired path. (optional)
+     * @param  string $name Desired name. (optional)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
+     * @param  int $tenant_id Tenant ID. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['fontsCopyFolder'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function fontsCopyFolderAsync($id, $path = null, $name = null, $strategy = null, $tenant_id = null, string $contentType = self::contentTypes['fontsCopyFolder'][0])
+    {
+        return $this->fontsCopyFolderAsyncWithHttpInfo($id, $path, $name, $strategy, $tenant_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation fontsCopyFolderAsyncWithHttpInfo
+     *
+     * Copies the specified folder.
+     *
+     * @param  string $id Folder identifier. (required)
+     * @param  string $path Desired path. (optional)
+     * @param  string $name Desired name. (optional)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
+     * @param  int $tenant_id Tenant ID. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['fontsCopyFolder'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function fontsCopyFolderAsyncWithHttpInfo($id, $path = null, $name = null, $strategy = null, $tenant_id = null, string $contentType = self::contentTypes['fontsCopyFolder'][0])
+    {
+        $returnType = '\Aurigma\AssetStorage\Model\FolderDto';
+        $request = $this->fontsCopyFolderRequest($id, $path, $name, $strategy, $tenant_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'fontsCopyFolder'
+     *
+     * @param  string $id Folder identifier. (required)
+     * @param  string $path Desired path. (optional)
+     * @param  string $name Desired name. (optional)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
+     * @param  int $tenant_id Tenant ID. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['fontsCopyFolder'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function fontsCopyFolderRequest($id, $path = null, $name = null, $strategy = null, $tenant_id = null, string $contentType = self::contentTypes['fontsCopyFolder'][0])
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling fontsCopyFolder'
+            );
+        }
+
+
+
+
+
+
+        $resourcePath = '/api/storage/v1/fonts/folders/{id}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $path,
+            'path', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $name,
+            'name', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $strategy,
+            'strategy', // param base name
+            'ConflictResolvingStrategy', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $tenant_id,
+            'tenantId', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('X-API-Key');
+        if ($apiKey !== null) {
+            $headers['X-API-Key'] = $apiKey;
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation fontsCreate
      *
      * Creates a new entity.
@@ -2554,6 +3016,7 @@ class FontsApi
      * @param  \SplFileObject $file File content. (required)
      * @param  string $path Parent folder full path. (required)
      * @param  string $name Entity name. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $metadata_postscript_name metadata_postscript_name (optional)
      * @param  string $metadata_family metadata_family (optional)
@@ -2565,9 +3028,9 @@ class FontsApi
      * @throws \InvalidArgumentException
      * @return \Aurigma\AssetStorage\Model\FontDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto|\Aurigma\AssetStorage\Model\ProblemDetails
      */
-    public function fontsCreate($file, $path, $name, $tenant_id = null, $metadata_postscript_name = null, $metadata_family = null, $metadata_style = null, $custom_fields = null, string $contentType = self::contentTypes['fontsCreate'][0])
+    public function fontsCreate($file, $path, $name, $strategy = null, $tenant_id = null, $metadata_postscript_name = null, $metadata_family = null, $metadata_style = null, $custom_fields = null, string $contentType = self::contentTypes['fontsCreate'][0])
     {
-        list($response) = $this->fontsCreateWithHttpInfo($file, $path, $name, $tenant_id, $metadata_postscript_name, $metadata_family, $metadata_style, $custom_fields, $contentType);
+        list($response) = $this->fontsCreateWithHttpInfo($file, $path, $name, $strategy, $tenant_id, $metadata_postscript_name, $metadata_family, $metadata_style, $custom_fields, $contentType);
         return $response;
     }
 
@@ -2579,6 +3042,7 @@ class FontsApi
      * @param  \SplFileObject $file File content. (required)
      * @param  string $path Parent folder full path. (required)
      * @param  string $name Entity name. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $metadata_postscript_name (optional)
      * @param  string $metadata_family (optional)
@@ -2590,9 +3054,9 @@ class FontsApi
      * @throws \InvalidArgumentException
      * @return array of \Aurigma\AssetStorage\Model\FontDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto|\Aurigma\AssetStorage\Model\ProblemDetails, HTTP status code, HTTP response headers (array of strings)
      */
-    public function fontsCreateWithHttpInfo($file, $path, $name, $tenant_id = null, $metadata_postscript_name = null, $metadata_family = null, $metadata_style = null, $custom_fields = null, string $contentType = self::contentTypes['fontsCreate'][0])
+    public function fontsCreateWithHttpInfo($file, $path, $name, $strategy = null, $tenant_id = null, $metadata_postscript_name = null, $metadata_family = null, $metadata_style = null, $custom_fields = null, string $contentType = self::contentTypes['fontsCreate'][0])
     {
-        $request = $this->fontsCreateRequest($file, $path, $name, $tenant_id, $metadata_postscript_name, $metadata_family, $metadata_style, $custom_fields, $contentType);
+        $request = $this->fontsCreateRequest($file, $path, $name, $strategy, $tenant_id, $metadata_postscript_name, $metadata_family, $metadata_style, $custom_fields, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2815,6 +3279,7 @@ class FontsApi
      * @param  \SplFileObject $file File content. (required)
      * @param  string $path Parent folder full path. (required)
      * @param  string $name Entity name. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $metadata_postscript_name (optional)
      * @param  string $metadata_family (optional)
@@ -2825,9 +3290,9 @@ class FontsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function fontsCreateAsync($file, $path, $name, $tenant_id = null, $metadata_postscript_name = null, $metadata_family = null, $metadata_style = null, $custom_fields = null, string $contentType = self::contentTypes['fontsCreate'][0])
+    public function fontsCreateAsync($file, $path, $name, $strategy = null, $tenant_id = null, $metadata_postscript_name = null, $metadata_family = null, $metadata_style = null, $custom_fields = null, string $contentType = self::contentTypes['fontsCreate'][0])
     {
-        return $this->fontsCreateAsyncWithHttpInfo($file, $path, $name, $tenant_id, $metadata_postscript_name, $metadata_family, $metadata_style, $custom_fields, $contentType)
+        return $this->fontsCreateAsyncWithHttpInfo($file, $path, $name, $strategy, $tenant_id, $metadata_postscript_name, $metadata_family, $metadata_style, $custom_fields, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2843,6 +3308,7 @@ class FontsApi
      * @param  \SplFileObject $file File content. (required)
      * @param  string $path Parent folder full path. (required)
      * @param  string $name Entity name. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $metadata_postscript_name (optional)
      * @param  string $metadata_family (optional)
@@ -2853,10 +3319,10 @@ class FontsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function fontsCreateAsyncWithHttpInfo($file, $path, $name, $tenant_id = null, $metadata_postscript_name = null, $metadata_family = null, $metadata_style = null, $custom_fields = null, string $contentType = self::contentTypes['fontsCreate'][0])
+    public function fontsCreateAsyncWithHttpInfo($file, $path, $name, $strategy = null, $tenant_id = null, $metadata_postscript_name = null, $metadata_family = null, $metadata_style = null, $custom_fields = null, string $contentType = self::contentTypes['fontsCreate'][0])
     {
         $returnType = '\Aurigma\AssetStorage\Model\FontDto';
-        $request = $this->fontsCreateRequest($file, $path, $name, $tenant_id, $metadata_postscript_name, $metadata_family, $metadata_style, $custom_fields, $contentType);
+        $request = $this->fontsCreateRequest($file, $path, $name, $strategy, $tenant_id, $metadata_postscript_name, $metadata_family, $metadata_style, $custom_fields, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2900,6 +3366,7 @@ class FontsApi
      * @param  \SplFileObject $file File content. (required)
      * @param  string $path Parent folder full path. (required)
      * @param  string $name Entity name. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $metadata_postscript_name (optional)
      * @param  string $metadata_family (optional)
@@ -2910,7 +3377,7 @@ class FontsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function fontsCreateRequest($file, $path, $name, $tenant_id = null, $metadata_postscript_name = null, $metadata_family = null, $metadata_style = null, $custom_fields = null, string $contentType = self::contentTypes['fontsCreate'][0])
+    public function fontsCreateRequest($file, $path, $name, $strategy = null, $tenant_id = null, $metadata_postscript_name = null, $metadata_family = null, $metadata_style = null, $custom_fields = null, string $contentType = self::contentTypes['fontsCreate'][0])
     {
 
         // verify the required parameter 'file' is set
@@ -2943,6 +3410,7 @@ class FontsApi
 
 
 
+
         $resourcePath = '/api/storage/v1/fonts';
         $formParams = [];
         $queryParams = [];
@@ -2950,6 +3418,15 @@ class FontsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $strategy,
+            'strategy', // param base name
+            'ConflictResolvingStrategy', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $tenant_id,
@@ -3079,6 +3556,7 @@ class FontsApi
      *
      * Creates a new folder.
      *
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\CreateFolderDto $create_folder_dto Create operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['fontsCreateFolder'] to see the possible values for this operation
@@ -3087,9 +3565,9 @@ class FontsApi
      * @throws \InvalidArgumentException
      * @return \Aurigma\AssetStorage\Model\FolderDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto
      */
-    public function fontsCreateFolder($tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['fontsCreateFolder'][0])
+    public function fontsCreateFolder($strategy = null, $tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['fontsCreateFolder'][0])
     {
-        list($response) = $this->fontsCreateFolderWithHttpInfo($tenant_id, $create_folder_dto, $contentType);
+        list($response) = $this->fontsCreateFolderWithHttpInfo($strategy, $tenant_id, $create_folder_dto, $contentType);
         return $response;
     }
 
@@ -3098,6 +3576,7 @@ class FontsApi
      *
      * Creates a new folder.
      *
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\CreateFolderDto $create_folder_dto Create operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['fontsCreateFolder'] to see the possible values for this operation
@@ -3106,9 +3585,9 @@ class FontsApi
      * @throws \InvalidArgumentException
      * @return array of \Aurigma\AssetStorage\Model\FolderDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto, HTTP status code, HTTP response headers (array of strings)
      */
-    public function fontsCreateFolderWithHttpInfo($tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['fontsCreateFolder'][0])
+    public function fontsCreateFolderWithHttpInfo($strategy = null, $tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['fontsCreateFolder'][0])
     {
-        $request = $this->fontsCreateFolderRequest($tenant_id, $create_folder_dto, $contentType);
+        $request = $this->fontsCreateFolderRequest($strategy, $tenant_id, $create_folder_dto, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3293,6 +3772,7 @@ class FontsApi
      *
      * Creates a new folder.
      *
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\CreateFolderDto $create_folder_dto Create operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['fontsCreateFolder'] to see the possible values for this operation
@@ -3300,9 +3780,9 @@ class FontsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function fontsCreateFolderAsync($tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['fontsCreateFolder'][0])
+    public function fontsCreateFolderAsync($strategy = null, $tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['fontsCreateFolder'][0])
     {
-        return $this->fontsCreateFolderAsyncWithHttpInfo($tenant_id, $create_folder_dto, $contentType)
+        return $this->fontsCreateFolderAsyncWithHttpInfo($strategy, $tenant_id, $create_folder_dto, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3315,6 +3795,7 @@ class FontsApi
      *
      * Creates a new folder.
      *
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\CreateFolderDto $create_folder_dto Create operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['fontsCreateFolder'] to see the possible values for this operation
@@ -3322,10 +3803,10 @@ class FontsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function fontsCreateFolderAsyncWithHttpInfo($tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['fontsCreateFolder'][0])
+    public function fontsCreateFolderAsyncWithHttpInfo($strategy = null, $tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['fontsCreateFolder'][0])
     {
         $returnType = '\Aurigma\AssetStorage\Model\FolderDto';
-        $request = $this->fontsCreateFolderRequest($tenant_id, $create_folder_dto, $contentType);
+        $request = $this->fontsCreateFolderRequest($strategy, $tenant_id, $create_folder_dto, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3366,6 +3847,7 @@ class FontsApi
     /**
      * Create request for operation 'fontsCreateFolder'
      *
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\CreateFolderDto $create_folder_dto Create operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['fontsCreateFolder'] to see the possible values for this operation
@@ -3373,8 +3855,9 @@ class FontsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function fontsCreateFolderRequest($tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['fontsCreateFolder'][0])
+    public function fontsCreateFolderRequest($strategy = null, $tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['fontsCreateFolder'][0])
     {
+
 
 
 
@@ -3386,6 +3869,15 @@ class FontsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $strategy,
+            'strategy', // param base name
+            'ConflictResolvingStrategy', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $tenant_id,
@@ -7646,6 +8138,7 @@ class FontsApi
      * Updates the specified entity.
      *
      * @param  string $id Entity identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $metadata_postscript_name metadata_postscript_name (optional)
      * @param  string $metadata_family metadata_family (optional)
@@ -7660,9 +8153,9 @@ class FontsApi
      * @throws \InvalidArgumentException
      * @return \Aurigma\AssetStorage\Model\FontDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto|\Aurigma\AssetStorage\Model\ProblemDetails
      */
-    public function fontsUpdate($id, $tenant_id = null, $metadata_postscript_name = null, $metadata_family = null, $metadata_style = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['fontsUpdate'][0])
+    public function fontsUpdate($id, $strategy = null, $tenant_id = null, $metadata_postscript_name = null, $metadata_family = null, $metadata_style = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['fontsUpdate'][0])
     {
-        list($response) = $this->fontsUpdateWithHttpInfo($id, $tenant_id, $metadata_postscript_name, $metadata_family, $metadata_style, $file, $path, $name, $custom_fields, $contentType);
+        list($response) = $this->fontsUpdateWithHttpInfo($id, $strategy, $tenant_id, $metadata_postscript_name, $metadata_family, $metadata_style, $file, $path, $name, $custom_fields, $contentType);
         return $response;
     }
 
@@ -7672,6 +8165,7 @@ class FontsApi
      * Updates the specified entity.
      *
      * @param  string $id Entity identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $metadata_postscript_name (optional)
      * @param  string $metadata_family (optional)
@@ -7686,9 +8180,9 @@ class FontsApi
      * @throws \InvalidArgumentException
      * @return array of \Aurigma\AssetStorage\Model\FontDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto|\Aurigma\AssetStorage\Model\ProblemDetails, HTTP status code, HTTP response headers (array of strings)
      */
-    public function fontsUpdateWithHttpInfo($id, $tenant_id = null, $metadata_postscript_name = null, $metadata_family = null, $metadata_style = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['fontsUpdate'][0])
+    public function fontsUpdateWithHttpInfo($id, $strategy = null, $tenant_id = null, $metadata_postscript_name = null, $metadata_family = null, $metadata_style = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['fontsUpdate'][0])
     {
-        $request = $this->fontsUpdateRequest($id, $tenant_id, $metadata_postscript_name, $metadata_family, $metadata_style, $file, $path, $name, $custom_fields, $contentType);
+        $request = $this->fontsUpdateRequest($id, $strategy, $tenant_id, $metadata_postscript_name, $metadata_family, $metadata_style, $file, $path, $name, $custom_fields, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7909,6 +8403,7 @@ class FontsApi
      * Updates the specified entity.
      *
      * @param  string $id Entity identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $metadata_postscript_name (optional)
      * @param  string $metadata_family (optional)
@@ -7922,9 +8417,9 @@ class FontsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function fontsUpdateAsync($id, $tenant_id = null, $metadata_postscript_name = null, $metadata_family = null, $metadata_style = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['fontsUpdate'][0])
+    public function fontsUpdateAsync($id, $strategy = null, $tenant_id = null, $metadata_postscript_name = null, $metadata_family = null, $metadata_style = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['fontsUpdate'][0])
     {
-        return $this->fontsUpdateAsyncWithHttpInfo($id, $tenant_id, $metadata_postscript_name, $metadata_family, $metadata_style, $file, $path, $name, $custom_fields, $contentType)
+        return $this->fontsUpdateAsyncWithHttpInfo($id, $strategy, $tenant_id, $metadata_postscript_name, $metadata_family, $metadata_style, $file, $path, $name, $custom_fields, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7938,6 +8433,7 @@ class FontsApi
      * Updates the specified entity.
      *
      * @param  string $id Entity identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $metadata_postscript_name (optional)
      * @param  string $metadata_family (optional)
@@ -7951,10 +8447,10 @@ class FontsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function fontsUpdateAsyncWithHttpInfo($id, $tenant_id = null, $metadata_postscript_name = null, $metadata_family = null, $metadata_style = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['fontsUpdate'][0])
+    public function fontsUpdateAsyncWithHttpInfo($id, $strategy = null, $tenant_id = null, $metadata_postscript_name = null, $metadata_family = null, $metadata_style = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['fontsUpdate'][0])
     {
         $returnType = '\Aurigma\AssetStorage\Model\FontDto';
-        $request = $this->fontsUpdateRequest($id, $tenant_id, $metadata_postscript_name, $metadata_family, $metadata_style, $file, $path, $name, $custom_fields, $contentType);
+        $request = $this->fontsUpdateRequest($id, $strategy, $tenant_id, $metadata_postscript_name, $metadata_family, $metadata_style, $file, $path, $name, $custom_fields, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7996,6 +8492,7 @@ class FontsApi
      * Create request for operation 'fontsUpdate'
      *
      * @param  string $id Entity identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $metadata_postscript_name (optional)
      * @param  string $metadata_family (optional)
@@ -8009,7 +8506,7 @@ class FontsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function fontsUpdateRequest($id, $tenant_id = null, $metadata_postscript_name = null, $metadata_family = null, $metadata_style = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['fontsUpdate'][0])
+    public function fontsUpdateRequest($id, $strategy = null, $tenant_id = null, $metadata_postscript_name = null, $metadata_family = null, $metadata_style = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['fontsUpdate'][0])
     {
 
         // verify the required parameter 'id' is set
@@ -8018,6 +8515,7 @@ class FontsApi
                 'Missing the required parameter $id when calling fontsUpdate'
             );
         }
+
 
 
 
@@ -8038,6 +8536,15 @@ class FontsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $strategy,
+            'strategy', // param base name
+            'ConflictResolvingStrategy', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $tenant_id,
@@ -8176,6 +8683,7 @@ class FontsApi
      * Updates the specified folder.
      *
      * @param  string $id Folder identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\UpdateFolderDto $update_folder_dto Operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['fontsUpdateFolder'] to see the possible values for this operation
@@ -8184,9 +8692,9 @@ class FontsApi
      * @throws \InvalidArgumentException
      * @return \Aurigma\AssetStorage\Model\FolderDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto
      */
-    public function fontsUpdateFolder($id, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['fontsUpdateFolder'][0])
+    public function fontsUpdateFolder($id, $strategy = null, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['fontsUpdateFolder'][0])
     {
-        list($response) = $this->fontsUpdateFolderWithHttpInfo($id, $tenant_id, $update_folder_dto, $contentType);
+        list($response) = $this->fontsUpdateFolderWithHttpInfo($id, $strategy, $tenant_id, $update_folder_dto, $contentType);
         return $response;
     }
 
@@ -8196,6 +8704,7 @@ class FontsApi
      * Updates the specified folder.
      *
      * @param  string $id Folder identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\UpdateFolderDto $update_folder_dto Operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['fontsUpdateFolder'] to see the possible values for this operation
@@ -8204,9 +8713,9 @@ class FontsApi
      * @throws \InvalidArgumentException
      * @return array of \Aurigma\AssetStorage\Model\FolderDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto, HTTP status code, HTTP response headers (array of strings)
      */
-    public function fontsUpdateFolderWithHttpInfo($id, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['fontsUpdateFolder'][0])
+    public function fontsUpdateFolderWithHttpInfo($id, $strategy = null, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['fontsUpdateFolder'][0])
     {
-        $request = $this->fontsUpdateFolderRequest($id, $tenant_id, $update_folder_dto, $contentType);
+        $request = $this->fontsUpdateFolderRequest($id, $strategy, $tenant_id, $update_folder_dto, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -8392,6 +8901,7 @@ class FontsApi
      * Updates the specified folder.
      *
      * @param  string $id Folder identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\UpdateFolderDto $update_folder_dto Operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['fontsUpdateFolder'] to see the possible values for this operation
@@ -8399,9 +8909,9 @@ class FontsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function fontsUpdateFolderAsync($id, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['fontsUpdateFolder'][0])
+    public function fontsUpdateFolderAsync($id, $strategy = null, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['fontsUpdateFolder'][0])
     {
-        return $this->fontsUpdateFolderAsyncWithHttpInfo($id, $tenant_id, $update_folder_dto, $contentType)
+        return $this->fontsUpdateFolderAsyncWithHttpInfo($id, $strategy, $tenant_id, $update_folder_dto, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -8415,6 +8925,7 @@ class FontsApi
      * Updates the specified folder.
      *
      * @param  string $id Folder identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\UpdateFolderDto $update_folder_dto Operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['fontsUpdateFolder'] to see the possible values for this operation
@@ -8422,10 +8933,10 @@ class FontsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function fontsUpdateFolderAsyncWithHttpInfo($id, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['fontsUpdateFolder'][0])
+    public function fontsUpdateFolderAsyncWithHttpInfo($id, $strategy = null, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['fontsUpdateFolder'][0])
     {
         $returnType = '\Aurigma\AssetStorage\Model\FolderDto';
-        $request = $this->fontsUpdateFolderRequest($id, $tenant_id, $update_folder_dto, $contentType);
+        $request = $this->fontsUpdateFolderRequest($id, $strategy, $tenant_id, $update_folder_dto, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -8467,6 +8978,7 @@ class FontsApi
      * Create request for operation 'fontsUpdateFolder'
      *
      * @param  string $id Folder identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\UpdateFolderDto $update_folder_dto Operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['fontsUpdateFolder'] to see the possible values for this operation
@@ -8474,7 +8986,7 @@ class FontsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function fontsUpdateFolderRequest($id, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['fontsUpdateFolder'][0])
+    public function fontsUpdateFolderRequest($id, $strategy = null, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['fontsUpdateFolder'][0])
     {
 
         // verify the required parameter 'id' is set
@@ -8487,6 +8999,7 @@ class FontsApi
 
 
 
+
         $resourcePath = '/api/storage/v1/fonts/folders/{id}';
         $formParams = [];
         $queryParams = [];
@@ -8494,6 +9007,15 @@ class FontsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $strategy,
+            'strategy', // param base name
+            'ConflictResolvingStrategy', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $tenant_id,

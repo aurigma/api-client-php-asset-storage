@@ -10,6 +10,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**dataSetsBatchUpdateCustomFieldsDiscrete()**](DataSetsApi.md#dataSetsBatchUpdateCustomFieldsDiscrete) | **POST** /api/storage/v1/data-sets/batch-update-custom-fields/discrete | Updates custom fields and their values for the specified entities. |
 | [**dataSetsBatchUpdateParentFolder()**](DataSetsApi.md#dataSetsBatchUpdateParentFolder) | **POST** /api/storage/v1/data-sets/batch-update-parent-folder | Updates parent folder for the specified entities and folders. |
 | [**dataSetsCopy()**](DataSetsApi.md#dataSetsCopy) | **POST** /api/storage/v1/data-sets/{id} | Copies the specified entity. |
+| [**dataSetsCopyFolder()**](DataSetsApi.md#dataSetsCopyFolder) | **POST** /api/storage/v1/data-sets/folders/{id} | Copies the specified folder. |
 | [**dataSetsCreate()**](DataSetsApi.md#dataSetsCreate) | **POST** /api/storage/v1/data-sets | Creates a new entity. |
 | [**dataSetsCreateFolder()**](DataSetsApi.md#dataSetsCreateFolder) | **POST** /api/storage/v1/data-sets/folders | Creates a new folder. |
 | [**dataSetsDelete()**](DataSetsApi.md#dataSetsDelete) | **DELETE** /api/storage/v1/data-sets/{id} | Deletes the specified entity. |
@@ -484,10 +485,92 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `dataSetsCopyFolder()`
+
+```php
+dataSetsCopyFolder($id, $path, $name, $strategy, $tenant_id): \Aurigma\AssetStorage\Model\FolderDto
+```
+
+Copies the specified folder.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: ApiKey
+$config = Aurigma\AssetStorage\Configuration::getDefaultConfiguration()->setApiKey('X-API-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = Aurigma\AssetStorage\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-API-Key', 'Bearer');
+
+// Configure OAuth2 access token for authorization: OAuth2ClientCredentials
+$config = Aurigma\AssetStorage\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+// Configure OAuth2 access token for authorization: OAuth2Code
+$config = Aurigma\AssetStorage\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+// Configure OAuth2 access token for authorization: OAuth2Implicit
+$config = Aurigma\AssetStorage\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+// Configure API key authorization: Bearer
+$config = Aurigma\AssetStorage\Configuration::getDefaultConfiguration()->setApiKey('Authorization', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = Aurigma\AssetStorage\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Authorization', 'Bearer');
+
+
+$apiInstance = new Aurigma\AssetStorage\Api\DataSetsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string | Folder identifier.
+$path = 'path_example'; // string | Desired path.
+$name = 'name_example'; // string | Desired name.
+$strategy = new \Aurigma\AssetStorage\Model\\Aurigma\AssetStorage\Model\ConflictResolvingStrategy(); // \Aurigma\AssetStorage\Model\ConflictResolvingStrategy | Conflict resolving strategy.
+$tenant_id = 56; // int | Tenant ID.
+
+try {
+    $result = $apiInstance->dataSetsCopyFolder($id, $path, $name, $strategy, $tenant_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DataSetsApi->dataSetsCopyFolder: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **string**| Folder identifier. | |
+| **path** | **string**| Desired path. | [optional] |
+| **name** | **string**| Desired name. | [optional] |
+| **strategy** | [**\Aurigma\AssetStorage\Model\ConflictResolvingStrategy**](../Model/.md)| Conflict resolving strategy. | [optional] |
+| **tenant_id** | **int**| Tenant ID. | [optional] |
+
+### Return type
+
+[**\Aurigma\AssetStorage\Model\FolderDto**](../Model/FolderDto.md)
+
+### Authorization
+
+[ApiKey](../../README.md#ApiKey), [OAuth2ClientCredentials](../../README.md#OAuth2ClientCredentials), [OAuth2Code](../../README.md#OAuth2Code), [OAuth2Implicit](../../README.md#OAuth2Implicit), [Bearer](../../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `dataSetsCreate()`
 
 ```php
-dataSetsCreate($file, $path, $name, $tenant_id, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_row_count, $has_problems, $custom_fields): \Aurigma\AssetStorage\Model\DataSetDto
+dataSetsCreate($file, $path, $name, $strategy, $tenant_id, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_row_count, $has_problems, $custom_fields): \Aurigma\AssetStorage\Model\DataSetDto
 ```
 
 Creates a new entity.
@@ -528,6 +611,7 @@ $apiInstance = new Aurigma\AssetStorage\Api\DataSetsApi(
 $file = "/path/to/file.txt"; // \SplFileObject | File content.
 $path = 'path_example'; // string | Parent folder full path.
 $name = 'name_example'; // string | Entity name.
+$strategy = new \Aurigma\AssetStorage\Model\\Aurigma\AssetStorage\Model\ConflictResolvingStrategy(); // \Aurigma\AssetStorage\Model\ConflictResolvingStrategy | Conflict resolving strategy.
 $tenant_id = 56; // int | Tenant ID.
 $metadata_data_schema_id = 'metadata_data_schema_id_example'; // string
 $metadata_data_schema_name = 'metadata_data_schema_name_example'; // string
@@ -536,7 +620,7 @@ $has_problems = True; // bool | Indicates whether data set has any schema valida
 $custom_fields = NULL; // array<string,mixed> | Entity custom attributes.
 
 try {
-    $result = $apiInstance->dataSetsCreate($file, $path, $name, $tenant_id, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_row_count, $has_problems, $custom_fields);
+    $result = $apiInstance->dataSetsCreate($file, $path, $name, $strategy, $tenant_id, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_row_count, $has_problems, $custom_fields);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DataSetsApi->dataSetsCreate: ', $e->getMessage(), PHP_EOL;
@@ -550,6 +634,7 @@ try {
 | **file** | **\SplFileObject****\SplFileObject**| File content. | |
 | **path** | **string**| Parent folder full path. | |
 | **name** | **string**| Entity name. | |
+| **strategy** | [**\Aurigma\AssetStorage\Model\ConflictResolvingStrategy**](../Model/.md)| Conflict resolving strategy. | [optional] |
 | **tenant_id** | **int**| Tenant ID. | [optional] |
 | **metadata_data_schema_id** | **string**|  | [optional] |
 | **metadata_data_schema_name** | **string**|  | [optional] |
@@ -577,7 +662,7 @@ try {
 ## `dataSetsCreateFolder()`
 
 ```php
-dataSetsCreateFolder($tenant_id, $create_folder_dto): \Aurigma\AssetStorage\Model\FolderDto
+dataSetsCreateFolder($strategy, $tenant_id, $create_folder_dto): \Aurigma\AssetStorage\Model\FolderDto
 ```
 
 Creates a new folder.
@@ -615,11 +700,12 @@ $apiInstance = new Aurigma\AssetStorage\Api\DataSetsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$strategy = new \Aurigma\AssetStorage\Model\\Aurigma\AssetStorage\Model\ConflictResolvingStrategy(); // \Aurigma\AssetStorage\Model\ConflictResolvingStrategy | Conflict resolving strategy.
 $tenant_id = 56; // int | Tenant ID.
 $create_folder_dto = new \Aurigma\AssetStorage\Model\CreateFolderDto(); // \Aurigma\AssetStorage\Model\CreateFolderDto | Create operation parameters.
 
 try {
-    $result = $apiInstance->dataSetsCreateFolder($tenant_id, $create_folder_dto);
+    $result = $apiInstance->dataSetsCreateFolder($strategy, $tenant_id, $create_folder_dto);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DataSetsApi->dataSetsCreateFolder: ', $e->getMessage(), PHP_EOL;
@@ -630,6 +716,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
+| **strategy** | [**\Aurigma\AssetStorage\Model\ConflictResolvingStrategy**](../Model/.md)| Conflict resolving strategy. | [optional] |
 | **tenant_id** | **int**| Tenant ID. | [optional] |
 | **create_folder_dto** | [**\Aurigma\AssetStorage\Model\CreateFolderDto**](../Model/CreateFolderDto.md)| Create operation parameters. | [optional] |
 
@@ -1501,7 +1588,7 @@ try {
 ## `dataSetsUpdate()`
 
 ```php
-dataSetsUpdate($id, $tenant_id, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_row_count, $has_problems, $file, $path, $name, $custom_fields): \Aurigma\AssetStorage\Model\DataSetDto
+dataSetsUpdate($id, $strategy, $tenant_id, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_row_count, $has_problems, $file, $path, $name, $custom_fields): \Aurigma\AssetStorage\Model\DataSetDto
 ```
 
 Updates the specified entity.
@@ -1540,6 +1627,7 @@ $apiInstance = new Aurigma\AssetStorage\Api\DataSetsApi(
     $config
 );
 $id = 'id_example'; // string | Entity identifier.
+$strategy = new \Aurigma\AssetStorage\Model\\Aurigma\AssetStorage\Model\ConflictResolvingStrategy(); // \Aurigma\AssetStorage\Model\ConflictResolvingStrategy | Conflict resolving strategy.
 $tenant_id = 56; // int | Tenant ID.
 $metadata_data_schema_id = 'metadata_data_schema_id_example'; // string
 $metadata_data_schema_name = 'metadata_data_schema_name_example'; // string
@@ -1551,7 +1639,7 @@ $name = 'name_example'; // string | Entity name.
 $custom_fields = NULL; // array<string,mixed> | Entity custom attributes.
 
 try {
-    $result = $apiInstance->dataSetsUpdate($id, $tenant_id, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_row_count, $has_problems, $file, $path, $name, $custom_fields);
+    $result = $apiInstance->dataSetsUpdate($id, $strategy, $tenant_id, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_row_count, $has_problems, $file, $path, $name, $custom_fields);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DataSetsApi->dataSetsUpdate: ', $e->getMessage(), PHP_EOL;
@@ -1563,6 +1651,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **id** | **string**| Entity identifier. | |
+| **strategy** | [**\Aurigma\AssetStorage\Model\ConflictResolvingStrategy**](../Model/.md)| Conflict resolving strategy. | [optional] |
 | **tenant_id** | **int**| Tenant ID. | [optional] |
 | **metadata_data_schema_id** | **string**|  | [optional] |
 | **metadata_data_schema_name** | **string**|  | [optional] |
@@ -1593,7 +1682,7 @@ try {
 ## `dataSetsUpdateFolder()`
 
 ```php
-dataSetsUpdateFolder($id, $tenant_id, $update_folder_dto): \Aurigma\AssetStorage\Model\FolderDto
+dataSetsUpdateFolder($id, $strategy, $tenant_id, $update_folder_dto): \Aurigma\AssetStorage\Model\FolderDto
 ```
 
 Updates the specified folder.
@@ -1632,11 +1721,12 @@ $apiInstance = new Aurigma\AssetStorage\Api\DataSetsApi(
     $config
 );
 $id = 'id_example'; // string | Folder identifier.
+$strategy = new \Aurigma\AssetStorage\Model\\Aurigma\AssetStorage\Model\ConflictResolvingStrategy(); // \Aurigma\AssetStorage\Model\ConflictResolvingStrategy | Conflict resolving strategy.
 $tenant_id = 56; // int | Tenant ID.
 $update_folder_dto = new \Aurigma\AssetStorage\Model\UpdateFolderDto(); // \Aurigma\AssetStorage\Model\UpdateFolderDto | Operation parameters.
 
 try {
-    $result = $apiInstance->dataSetsUpdateFolder($id, $tenant_id, $update_folder_dto);
+    $result = $apiInstance->dataSetsUpdateFolder($id, $strategy, $tenant_id, $update_folder_dto);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling DataSetsApi->dataSetsUpdateFolder: ', $e->getMessage(), PHP_EOL;
@@ -1648,6 +1738,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **id** | **string**| Folder identifier. | |
+| **strategy** | [**\Aurigma\AssetStorage\Model\ConflictResolvingStrategy**](../Model/.md)| Conflict resolving strategy. | [optional] |
 | **tenant_id** | **int**| Tenant ID. | [optional] |
 | **update_folder_dto** | [**\Aurigma\AssetStorage\Model\UpdateFolderDto**](../Model/UpdateFolderDto.md)| Operation parameters. | [optional] |
 

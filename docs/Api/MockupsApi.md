@@ -11,6 +11,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**mockupsBatchUpdateCustomFieldsDiscrete()**](MockupsApi.md#mockupsBatchUpdateCustomFieldsDiscrete) | **POST** /api/storage/v1/mockups/batch-update-custom-fields/discrete | Updates custom fields and their values for the specified entities. |
 | [**mockupsBatchUpdateParentFolder()**](MockupsApi.md#mockupsBatchUpdateParentFolder) | **POST** /api/storage/v1/mockups/batch-update-parent-folder | Updates parent folder for the specified entities and folders. |
 | [**mockupsCopy()**](MockupsApi.md#mockupsCopy) | **POST** /api/storage/v1/mockups/{id} | Copies the specified entity. |
+| [**mockupsCopyFolder()**](MockupsApi.md#mockupsCopyFolder) | **POST** /api/storage/v1/mockups/folders/{id} | Copies the specified folder. |
 | [**mockupsCreate()**](MockupsApi.md#mockupsCreate) | **POST** /api/storage/v1/mockups | Creates a new entity. |
 | [**mockupsCreateFolder()**](MockupsApi.md#mockupsCreateFolder) | **POST** /api/storage/v1/mockups/folders | Creates a new folder. |
 | [**mockupsDelete()**](MockupsApi.md#mockupsDelete) | **DELETE** /api/storage/v1/mockups/{id} | Deletes the specified entity. |
@@ -577,10 +578,92 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `mockupsCopyFolder()`
+
+```php
+mockupsCopyFolder($id, $path, $name, $strategy, $tenant_id): \Aurigma\AssetStorage\Model\FolderDto
+```
+
+Copies the specified folder.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: ApiKey
+$config = Aurigma\AssetStorage\Configuration::getDefaultConfiguration()->setApiKey('X-API-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = Aurigma\AssetStorage\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-API-Key', 'Bearer');
+
+// Configure OAuth2 access token for authorization: OAuth2ClientCredentials
+$config = Aurigma\AssetStorage\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+// Configure OAuth2 access token for authorization: OAuth2Code
+$config = Aurigma\AssetStorage\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+// Configure OAuth2 access token for authorization: OAuth2Implicit
+$config = Aurigma\AssetStorage\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+// Configure API key authorization: Bearer
+$config = Aurigma\AssetStorage\Configuration::getDefaultConfiguration()->setApiKey('Authorization', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = Aurigma\AssetStorage\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Authorization', 'Bearer');
+
+
+$apiInstance = new Aurigma\AssetStorage\Api\MockupsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string | Folder identifier.
+$path = 'path_example'; // string | Desired path.
+$name = 'name_example'; // string | Desired name.
+$strategy = new \Aurigma\AssetStorage\Model\\Aurigma\AssetStorage\Model\ConflictResolvingStrategy(); // \Aurigma\AssetStorage\Model\ConflictResolvingStrategy | Conflict resolving strategy.
+$tenant_id = 56; // int | Tenant ID.
+
+try {
+    $result = $apiInstance->mockupsCopyFolder($id, $path, $name, $strategy, $tenant_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling MockupsApi->mockupsCopyFolder: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **string**| Folder identifier. | |
+| **path** | **string**| Desired path. | [optional] |
+| **name** | **string**| Desired name. | [optional] |
+| **strategy** | [**\Aurigma\AssetStorage\Model\ConflictResolvingStrategy**](../Model/.md)| Conflict resolving strategy. | [optional] |
+| **tenant_id** | **int**| Tenant ID. | [optional] |
+
+### Return type
+
+[**\Aurigma\AssetStorage\Model\FolderDto**](../Model/FolderDto.md)
+
+### Authorization
+
+[ApiKey](../../README.md#ApiKey), [OAuth2ClientCredentials](../../README.md#OAuth2ClientCredentials), [OAuth2Code](../../README.md#OAuth2Code), [OAuth2Implicit](../../README.md#OAuth2Implicit), [Bearer](../../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `mockupsCreate()`
 
 ```php
-mockupsCreate($file, $path, $name, $tenant_id, $metadata_format, $metadata_link_source_id, $type, $has_problems, $custom_fields): \Aurigma\AssetStorage\Model\MockupDto
+mockupsCreate($file, $path, $name, $strategy, $tenant_id, $metadata_format, $metadata_link_source_id, $type, $has_problems, $custom_fields): \Aurigma\AssetStorage\Model\MockupDto
 ```
 
 Creates a new entity.
@@ -621,6 +704,7 @@ $apiInstance = new Aurigma\AssetStorage\Api\MockupsApi(
 $file = "/path/to/file.txt"; // \SplFileObject | File content.
 $path = 'path_example'; // string | Parent folder full path.
 $name = 'name_example'; // string | Entity name.
+$strategy = new \Aurigma\AssetStorage\Model\\Aurigma\AssetStorage\Model\ConflictResolvingStrategy(); // \Aurigma\AssetStorage\Model\ConflictResolvingStrategy | Conflict resolving strategy.
 $tenant_id = 56; // int | Tenant ID.
 $metadata_format = new \Aurigma\AssetStorage\Model\MockupFormatType(); // \Aurigma\AssetStorage\Model\MockupFormatType | Mockup file format.
 $metadata_link_source_id = 'metadata_link_source_id_example'; // string | Mockup link source file identifier.
@@ -629,7 +713,7 @@ $has_problems = True; // bool | Mockup 'has problems' tag.  Indicates whether mo
 $custom_fields = NULL; // array<string,mixed> | Entity custom attributes.
 
 try {
-    $result = $apiInstance->mockupsCreate($file, $path, $name, $tenant_id, $metadata_format, $metadata_link_source_id, $type, $has_problems, $custom_fields);
+    $result = $apiInstance->mockupsCreate($file, $path, $name, $strategy, $tenant_id, $metadata_format, $metadata_link_source_id, $type, $has_problems, $custom_fields);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling MockupsApi->mockupsCreate: ', $e->getMessage(), PHP_EOL;
@@ -643,6 +727,7 @@ try {
 | **file** | **\SplFileObject****\SplFileObject**| File content. | |
 | **path** | **string**| Parent folder full path. | |
 | **name** | **string**| Entity name. | |
+| **strategy** | [**\Aurigma\AssetStorage\Model\ConflictResolvingStrategy**](../Model/.md)| Conflict resolving strategy. | [optional] |
 | **tenant_id** | **int**| Tenant ID. | [optional] |
 | **metadata_format** | [**\Aurigma\AssetStorage\Model\MockupFormatType**](../Model/MockupFormatType.md)| Mockup file format. | [optional] |
 | **metadata_link_source_id** | **string**| Mockup link source file identifier. | [optional] |
@@ -670,7 +755,7 @@ try {
 ## `mockupsCreateFolder()`
 
 ```php
-mockupsCreateFolder($tenant_id, $create_folder_dto): \Aurigma\AssetStorage\Model\FolderDto
+mockupsCreateFolder($strategy, $tenant_id, $create_folder_dto): \Aurigma\AssetStorage\Model\FolderDto
 ```
 
 Creates a new folder.
@@ -708,11 +793,12 @@ $apiInstance = new Aurigma\AssetStorage\Api\MockupsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$strategy = new \Aurigma\AssetStorage\Model\\Aurigma\AssetStorage\Model\ConflictResolvingStrategy(); // \Aurigma\AssetStorage\Model\ConflictResolvingStrategy | Conflict resolving strategy.
 $tenant_id = 56; // int | Tenant ID.
 $create_folder_dto = new \Aurigma\AssetStorage\Model\CreateFolderDto(); // \Aurigma\AssetStorage\Model\CreateFolderDto | Create operation parameters.
 
 try {
-    $result = $apiInstance->mockupsCreateFolder($tenant_id, $create_folder_dto);
+    $result = $apiInstance->mockupsCreateFolder($strategy, $tenant_id, $create_folder_dto);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling MockupsApi->mockupsCreateFolder: ', $e->getMessage(), PHP_EOL;
@@ -723,6 +809,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
+| **strategy** | [**\Aurigma\AssetStorage\Model\ConflictResolvingStrategy**](../Model/.md)| Conflict resolving strategy. | [optional] |
 | **tenant_id** | **int**| Tenant ID. | [optional] |
 | **create_folder_dto** | [**\Aurigma\AssetStorage\Model\CreateFolderDto**](../Model/CreateFolderDto.md)| Create operation parameters. | [optional] |
 
@@ -1596,7 +1683,7 @@ try {
 ## `mockupsUpdate()`
 
 ```php
-mockupsUpdate($id, $tenant_id, $metadata_format, $metadata_link_source_id, $has_problems, $file, $path, $name, $custom_fields): \Aurigma\AssetStorage\Model\MockupDto
+mockupsUpdate($id, $strategy, $tenant_id, $metadata_format, $metadata_link_source_id, $has_problems, $file, $path, $name, $custom_fields): \Aurigma\AssetStorage\Model\MockupDto
 ```
 
 Updates the specified entity.
@@ -1635,6 +1722,7 @@ $apiInstance = new Aurigma\AssetStorage\Api\MockupsApi(
     $config
 );
 $id = 'id_example'; // string | Entity identifier.
+$strategy = new \Aurigma\AssetStorage\Model\\Aurigma\AssetStorage\Model\ConflictResolvingStrategy(); // \Aurigma\AssetStorage\Model\ConflictResolvingStrategy | Conflict resolving strategy.
 $tenant_id = 56; // int | Tenant ID.
 $metadata_format = new \Aurigma\AssetStorage\Model\MockupFormatType(); // \Aurigma\AssetStorage\Model\MockupFormatType | Mockup file format.
 $metadata_link_source_id = 'metadata_link_source_id_example'; // string | Mockup link source file identifier.
@@ -1645,7 +1733,7 @@ $name = 'name_example'; // string | Entity name.
 $custom_fields = NULL; // array<string,mixed> | Entity custom attributes.
 
 try {
-    $result = $apiInstance->mockupsUpdate($id, $tenant_id, $metadata_format, $metadata_link_source_id, $has_problems, $file, $path, $name, $custom_fields);
+    $result = $apiInstance->mockupsUpdate($id, $strategy, $tenant_id, $metadata_format, $metadata_link_source_id, $has_problems, $file, $path, $name, $custom_fields);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling MockupsApi->mockupsUpdate: ', $e->getMessage(), PHP_EOL;
@@ -1657,6 +1745,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **id** | **string**| Entity identifier. | |
+| **strategy** | [**\Aurigma\AssetStorage\Model\ConflictResolvingStrategy**](../Model/.md)| Conflict resolving strategy. | [optional] |
 | **tenant_id** | **int**| Tenant ID. | [optional] |
 | **metadata_format** | [**\Aurigma\AssetStorage\Model\MockupFormatType**](../Model/MockupFormatType.md)| Mockup file format. | [optional] |
 | **metadata_link_source_id** | **string**| Mockup link source file identifier. | [optional] |
@@ -1686,7 +1775,7 @@ try {
 ## `mockupsUpdateFolder()`
 
 ```php
-mockupsUpdateFolder($id, $tenant_id, $update_folder_dto): \Aurigma\AssetStorage\Model\FolderDto
+mockupsUpdateFolder($id, $strategy, $tenant_id, $update_folder_dto): \Aurigma\AssetStorage\Model\FolderDto
 ```
 
 Updates the specified folder.
@@ -1725,11 +1814,12 @@ $apiInstance = new Aurigma\AssetStorage\Api\MockupsApi(
     $config
 );
 $id = 'id_example'; // string | Folder identifier.
+$strategy = new \Aurigma\AssetStorage\Model\\Aurigma\AssetStorage\Model\ConflictResolvingStrategy(); // \Aurigma\AssetStorage\Model\ConflictResolvingStrategy | Conflict resolving strategy.
 $tenant_id = 56; // int | Tenant ID.
 $update_folder_dto = new \Aurigma\AssetStorage\Model\UpdateFolderDto(); // \Aurigma\AssetStorage\Model\UpdateFolderDto | Operation parameters.
 
 try {
-    $result = $apiInstance->mockupsUpdateFolder($id, $tenant_id, $update_folder_dto);
+    $result = $apiInstance->mockupsUpdateFolder($id, $strategy, $tenant_id, $update_folder_dto);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling MockupsApi->mockupsUpdateFolder: ', $e->getMessage(), PHP_EOL;
@@ -1741,6 +1831,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **id** | **string**| Folder identifier. | |
+| **strategy** | [**\Aurigma\AssetStorage\Model\ConflictResolvingStrategy**](../Model/.md)| Conflict resolving strategy. | [optional] |
 | **tenant_id** | **int**| Tenant ID. | [optional] |
 | **update_folder_dto** | [**\Aurigma\AssetStorage\Model\UpdateFolderDto**](../Model/UpdateFolderDto.md)| Operation parameters. | [optional] |
 

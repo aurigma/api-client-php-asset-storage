@@ -1750,6 +1750,7 @@ class ResourcesApi
      *
      * @param  \SplFileObject $file File content. (required)
      * @param  string $name Entity name. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $id Desired unique identifier for new resource. (optional)
      * @param  string $namespace Resource namespace. (optional)
@@ -1764,9 +1765,9 @@ class ResourcesApi
      * @throws \InvalidArgumentException
      * @return \Aurigma\AssetStorage\Model\ResourceDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto|\Aurigma\AssetStorage\Model\ProblemDetails
      */
-    public function resourcesCreate($file, $name, $tenant_id = null, $id = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $custom_fields = null, string $contentType = self::contentTypes['resourcesCreate'][0])
+    public function resourcesCreate($file, $name, $strategy = null, $tenant_id = null, $id = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $custom_fields = null, string $contentType = self::contentTypes['resourcesCreate'][0])
     {
-        list($response) = $this->resourcesCreateWithHttpInfo($file, $name, $tenant_id, $id, $namespace, $source_id, $type, $format, $anonymous_access, $custom_fields, $contentType);
+        list($response) = $this->resourcesCreateWithHttpInfo($file, $name, $strategy, $tenant_id, $id, $namespace, $source_id, $type, $format, $anonymous_access, $custom_fields, $contentType);
         return $response;
     }
 
@@ -1777,6 +1778,7 @@ class ResourcesApi
      *
      * @param  \SplFileObject $file File content. (required)
      * @param  string $name Entity name. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $id Desired unique identifier for new resource. (optional)
      * @param  string $namespace Resource namespace. (optional)
@@ -1791,9 +1793,9 @@ class ResourcesApi
      * @throws \InvalidArgumentException
      * @return array of \Aurigma\AssetStorage\Model\ResourceDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto|\Aurigma\AssetStorage\Model\ProblemDetails, HTTP status code, HTTP response headers (array of strings)
      */
-    public function resourcesCreateWithHttpInfo($file, $name, $tenant_id = null, $id = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $custom_fields = null, string $contentType = self::contentTypes['resourcesCreate'][0])
+    public function resourcesCreateWithHttpInfo($file, $name, $strategy = null, $tenant_id = null, $id = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $custom_fields = null, string $contentType = self::contentTypes['resourcesCreate'][0])
     {
-        $request = $this->resourcesCreateRequest($file, $name, $tenant_id, $id, $namespace, $source_id, $type, $format, $anonymous_access, $custom_fields, $contentType);
+        $request = $this->resourcesCreateRequest($file, $name, $strategy, $tenant_id, $id, $namespace, $source_id, $type, $format, $anonymous_access, $custom_fields, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2015,6 +2017,7 @@ class ResourcesApi
      *
      * @param  \SplFileObject $file File content. (required)
      * @param  string $name Entity name. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $id Desired unique identifier for new resource. (optional)
      * @param  string $namespace Resource namespace. (optional)
@@ -2028,9 +2031,9 @@ class ResourcesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function resourcesCreateAsync($file, $name, $tenant_id = null, $id = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $custom_fields = null, string $contentType = self::contentTypes['resourcesCreate'][0])
+    public function resourcesCreateAsync($file, $name, $strategy = null, $tenant_id = null, $id = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $custom_fields = null, string $contentType = self::contentTypes['resourcesCreate'][0])
     {
-        return $this->resourcesCreateAsyncWithHttpInfo($file, $name, $tenant_id, $id, $namespace, $source_id, $type, $format, $anonymous_access, $custom_fields, $contentType)
+        return $this->resourcesCreateAsyncWithHttpInfo($file, $name, $strategy, $tenant_id, $id, $namespace, $source_id, $type, $format, $anonymous_access, $custom_fields, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2045,6 +2048,7 @@ class ResourcesApi
      *
      * @param  \SplFileObject $file File content. (required)
      * @param  string $name Entity name. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $id Desired unique identifier for new resource. (optional)
      * @param  string $namespace Resource namespace. (optional)
@@ -2058,10 +2062,10 @@ class ResourcesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function resourcesCreateAsyncWithHttpInfo($file, $name, $tenant_id = null, $id = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $custom_fields = null, string $contentType = self::contentTypes['resourcesCreate'][0])
+    public function resourcesCreateAsyncWithHttpInfo($file, $name, $strategy = null, $tenant_id = null, $id = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $custom_fields = null, string $contentType = self::contentTypes['resourcesCreate'][0])
     {
         $returnType = '\Aurigma\AssetStorage\Model\ResourceDto';
-        $request = $this->resourcesCreateRequest($file, $name, $tenant_id, $id, $namespace, $source_id, $type, $format, $anonymous_access, $custom_fields, $contentType);
+        $request = $this->resourcesCreateRequest($file, $name, $strategy, $tenant_id, $id, $namespace, $source_id, $type, $format, $anonymous_access, $custom_fields, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2104,6 +2108,7 @@ class ResourcesApi
      *
      * @param  \SplFileObject $file File content. (required)
      * @param  string $name Entity name. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $id Desired unique identifier for new resource. (optional)
      * @param  string $namespace Resource namespace. (optional)
@@ -2117,7 +2122,7 @@ class ResourcesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function resourcesCreateRequest($file, $name, $tenant_id = null, $id = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $custom_fields = null, string $contentType = self::contentTypes['resourcesCreate'][0])
+    public function resourcesCreateRequest($file, $name, $strategy = null, $tenant_id = null, $id = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $custom_fields = null, string $contentType = self::contentTypes['resourcesCreate'][0])
     {
 
         // verify the required parameter 'file' is set
@@ -2146,6 +2151,7 @@ class ResourcesApi
 
 
 
+
         $resourcePath = '/api/storage/v1/resources';
         $formParams = [];
         $queryParams = [];
@@ -2153,6 +2159,15 @@ class ResourcesApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $strategy,
+            'strategy', // param base name
+            'ConflictResolvingStrategy', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $tenant_id,
@@ -4520,6 +4535,7 @@ class ResourcesApi
      * Updates the specified entity.
      *
      * @param  string $id Entity identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \SplFileObject $file File content. (optional)
      * @param  string $namespace Resource namespace. (optional)
@@ -4535,9 +4551,9 @@ class ResourcesApi
      * @throws \InvalidArgumentException
      * @return \Aurigma\AssetStorage\Model\ResourceDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto|\Aurigma\AssetStorage\Model\ProblemDetails
      */
-    public function resourcesUpdate($id, $tenant_id = null, $file = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['resourcesUpdate'][0])
+    public function resourcesUpdate($id, $strategy = null, $tenant_id = null, $file = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['resourcesUpdate'][0])
     {
-        list($response) = $this->resourcesUpdateWithHttpInfo($id, $tenant_id, $file, $namespace, $source_id, $type, $format, $anonymous_access, $name, $custom_fields, $contentType);
+        list($response) = $this->resourcesUpdateWithHttpInfo($id, $strategy, $tenant_id, $file, $namespace, $source_id, $type, $format, $anonymous_access, $name, $custom_fields, $contentType);
         return $response;
     }
 
@@ -4547,6 +4563,7 @@ class ResourcesApi
      * Updates the specified entity.
      *
      * @param  string $id Entity identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \SplFileObject $file File content. (optional)
      * @param  string $namespace Resource namespace. (optional)
@@ -4562,9 +4579,9 @@ class ResourcesApi
      * @throws \InvalidArgumentException
      * @return array of \Aurigma\AssetStorage\Model\ResourceDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto|\Aurigma\AssetStorage\Model\ProblemDetails, HTTP status code, HTTP response headers (array of strings)
      */
-    public function resourcesUpdateWithHttpInfo($id, $tenant_id = null, $file = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['resourcesUpdate'][0])
+    public function resourcesUpdateWithHttpInfo($id, $strategy = null, $tenant_id = null, $file = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['resourcesUpdate'][0])
     {
-        $request = $this->resourcesUpdateRequest($id, $tenant_id, $file, $namespace, $source_id, $type, $format, $anonymous_access, $name, $custom_fields, $contentType);
+        $request = $this->resourcesUpdateRequest($id, $strategy, $tenant_id, $file, $namespace, $source_id, $type, $format, $anonymous_access, $name, $custom_fields, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4785,6 +4802,7 @@ class ResourcesApi
      * Updates the specified entity.
      *
      * @param  string $id Entity identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \SplFileObject $file File content. (optional)
      * @param  string $namespace Resource namespace. (optional)
@@ -4799,9 +4817,9 @@ class ResourcesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function resourcesUpdateAsync($id, $tenant_id = null, $file = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['resourcesUpdate'][0])
+    public function resourcesUpdateAsync($id, $strategy = null, $tenant_id = null, $file = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['resourcesUpdate'][0])
     {
-        return $this->resourcesUpdateAsyncWithHttpInfo($id, $tenant_id, $file, $namespace, $source_id, $type, $format, $anonymous_access, $name, $custom_fields, $contentType)
+        return $this->resourcesUpdateAsyncWithHttpInfo($id, $strategy, $tenant_id, $file, $namespace, $source_id, $type, $format, $anonymous_access, $name, $custom_fields, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4815,6 +4833,7 @@ class ResourcesApi
      * Updates the specified entity.
      *
      * @param  string $id Entity identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \SplFileObject $file File content. (optional)
      * @param  string $namespace Resource namespace. (optional)
@@ -4829,10 +4848,10 @@ class ResourcesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function resourcesUpdateAsyncWithHttpInfo($id, $tenant_id = null, $file = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['resourcesUpdate'][0])
+    public function resourcesUpdateAsyncWithHttpInfo($id, $strategy = null, $tenant_id = null, $file = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['resourcesUpdate'][0])
     {
         $returnType = '\Aurigma\AssetStorage\Model\ResourceDto';
-        $request = $this->resourcesUpdateRequest($id, $tenant_id, $file, $namespace, $source_id, $type, $format, $anonymous_access, $name, $custom_fields, $contentType);
+        $request = $this->resourcesUpdateRequest($id, $strategy, $tenant_id, $file, $namespace, $source_id, $type, $format, $anonymous_access, $name, $custom_fields, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4874,6 +4893,7 @@ class ResourcesApi
      * Create request for operation 'resourcesUpdate'
      *
      * @param  string $id Entity identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \SplFileObject $file File content. (optional)
      * @param  string $namespace Resource namespace. (optional)
@@ -4888,7 +4908,7 @@ class ResourcesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function resourcesUpdateRequest($id, $tenant_id = null, $file = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['resourcesUpdate'][0])
+    public function resourcesUpdateRequest($id, $strategy = null, $tenant_id = null, $file = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['resourcesUpdate'][0])
     {
 
         // verify the required parameter 'id' is set
@@ -4897,6 +4917,7 @@ class ResourcesApi
                 'Missing the required parameter $id when calling resourcesUpdate'
             );
         }
+
 
 
 
@@ -4918,6 +4939,15 @@ class ResourcesApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $strategy,
+            'strategy', // param base name
+            'ConflictResolvingStrategy', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $tenant_id,

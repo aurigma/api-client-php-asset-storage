@@ -406,7 +406,7 @@ try {
 ## `resourcesCreate()`
 
 ```php
-resourcesCreate($file, $name, $tenant_id, $id, $namespace, $source_id, $type, $format, $anonymous_access, $custom_fields): \Aurigma\AssetStorage\Model\ResourceDto
+resourcesCreate($file, $name, $strategy, $tenant_id, $id, $namespace, $source_id, $type, $format, $anonymous_access, $custom_fields): \Aurigma\AssetStorage\Model\ResourceDto
 ```
 
 Creates a new entity.
@@ -446,6 +446,7 @@ $apiInstance = new Aurigma\AssetStorage\Api\ResourcesApi(
 );
 $file = "/path/to/file.txt"; // \SplFileObject | File content.
 $name = 'name_example'; // string | Entity name.
+$strategy = new \Aurigma\AssetStorage\Model\\Aurigma\AssetStorage\Model\ConflictResolvingStrategy(); // \Aurigma\AssetStorage\Model\ConflictResolvingStrategy | Conflict resolving strategy.
 $tenant_id = 56; // int | Tenant ID.
 $id = 'id_example'; // string | Desired unique identifier for new resource.
 $namespace = 'namespace_example'; // string | Resource namespace.
@@ -456,7 +457,7 @@ $anonymous_access = True; // bool | Resource 'anonymous access' tag. It indicate
 $custom_fields = NULL; // array<string,mixed> | Entity custom attributes.
 
 try {
-    $result = $apiInstance->resourcesCreate($file, $name, $tenant_id, $id, $namespace, $source_id, $type, $format, $anonymous_access, $custom_fields);
+    $result = $apiInstance->resourcesCreate($file, $name, $strategy, $tenant_id, $id, $namespace, $source_id, $type, $format, $anonymous_access, $custom_fields);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ResourcesApi->resourcesCreate: ', $e->getMessage(), PHP_EOL;
@@ -469,6 +470,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **file** | **\SplFileObject****\SplFileObject**| File content. | |
 | **name** | **string**| Entity name. | |
+| **strategy** | [**\Aurigma\AssetStorage\Model\ConflictResolvingStrategy**](../Model/.md)| Conflict resolving strategy. | [optional] |
 | **tenant_id** | **int**| Tenant ID. | [optional] |
 | **id** | **string**| Desired unique identifier for new resource. | [optional] |
 | **namespace** | **string**| Resource namespace. | [optional] |
@@ -967,7 +969,7 @@ try {
 ## `resourcesUpdate()`
 
 ```php
-resourcesUpdate($id, $tenant_id, $file, $namespace, $source_id, $type, $format, $anonymous_access, $name, $custom_fields): \Aurigma\AssetStorage\Model\ResourceDto
+resourcesUpdate($id, $strategy, $tenant_id, $file, $namespace, $source_id, $type, $format, $anonymous_access, $name, $custom_fields): \Aurigma\AssetStorage\Model\ResourceDto
 ```
 
 Updates the specified entity.
@@ -1006,6 +1008,7 @@ $apiInstance = new Aurigma\AssetStorage\Api\ResourcesApi(
     $config
 );
 $id = 'id_example'; // string | Entity identifier.
+$strategy = new \Aurigma\AssetStorage\Model\\Aurigma\AssetStorage\Model\ConflictResolvingStrategy(); // \Aurigma\AssetStorage\Model\ConflictResolvingStrategy | Conflict resolving strategy.
 $tenant_id = 56; // int | Tenant ID.
 $file = "/path/to/file.txt"; // \SplFileObject | File content.
 $namespace = 'namespace_example'; // string | Resource namespace.
@@ -1017,7 +1020,7 @@ $name = 'name_example'; // string | Entity name.
 $custom_fields = NULL; // array<string,mixed> | Entity custom attributes.
 
 try {
-    $result = $apiInstance->resourcesUpdate($id, $tenant_id, $file, $namespace, $source_id, $type, $format, $anonymous_access, $name, $custom_fields);
+    $result = $apiInstance->resourcesUpdate($id, $strategy, $tenant_id, $file, $namespace, $source_id, $type, $format, $anonymous_access, $name, $custom_fields);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ResourcesApi->resourcesUpdate: ', $e->getMessage(), PHP_EOL;
@@ -1029,6 +1032,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **id** | **string**| Entity identifier. | |
+| **strategy** | [**\Aurigma\AssetStorage\Model\ConflictResolvingStrategy**](../Model/.md)| Conflict resolving strategy. | [optional] |
 | **tenant_id** | **int**| Tenant ID. | [optional] |
 | **file** | **\SplFileObject****\SplFileObject**| File content. | [optional] |
 | **namespace** | **string**| Resource namespace. | [optional] |

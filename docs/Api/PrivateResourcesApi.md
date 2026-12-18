@@ -499,7 +499,7 @@ try {
 ## `privateResourcesCreate()`
 
 ```php
-privateResourcesCreate($file, $name, $tenant_id, $owner_id, $id, $namespace, $source_id, $type, $format, $anonymous_access, $custom_fields): \Aurigma\AssetStorage\Model\ResourceDto
+privateResourcesCreate($file, $name, $strategy, $tenant_id, $owner_id, $id, $namespace, $source_id, $type, $format, $anonymous_access, $custom_fields): \Aurigma\AssetStorage\Model\ResourceDto
 ```
 
 Creates a new entity.
@@ -539,6 +539,7 @@ $apiInstance = new Aurigma\AssetStorage\Api\PrivateResourcesApi(
 );
 $file = "/path/to/file.txt"; // \SplFileObject | File content.
 $name = 'name_example'; // string | Entity name.
+$strategy = new \Aurigma\AssetStorage\Model\\Aurigma\AssetStorage\Model\ConflictResolvingStrategy(); // \Aurigma\AssetStorage\Model\ConflictResolvingStrategy | Conflict resolving strategy.
 $tenant_id = 56; // int | Tenant ID.
 $owner_id = 'owner_id_example'; // string | Private storage owner identifier.
 $id = 'id_example'; // string | Desired unique identifier for new resource.
@@ -550,7 +551,7 @@ $anonymous_access = True; // bool | Resource 'anonymous access' tag. It indicate
 $custom_fields = NULL; // array<string,mixed> | Entity custom attributes.
 
 try {
-    $result = $apiInstance->privateResourcesCreate($file, $name, $tenant_id, $owner_id, $id, $namespace, $source_id, $type, $format, $anonymous_access, $custom_fields);
+    $result = $apiInstance->privateResourcesCreate($file, $name, $strategy, $tenant_id, $owner_id, $id, $namespace, $source_id, $type, $format, $anonymous_access, $custom_fields);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PrivateResourcesApi->privateResourcesCreate: ', $e->getMessage(), PHP_EOL;
@@ -563,6 +564,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **file** | **\SplFileObject****\SplFileObject**| File content. | |
 | **name** | **string**| Entity name. | |
+| **strategy** | [**\Aurigma\AssetStorage\Model\ConflictResolvingStrategy**](../Model/.md)| Conflict resolving strategy. | [optional] |
 | **tenant_id** | **int**| Tenant ID. | [optional] |
 | **owner_id** | **string**| Private storage owner identifier. | [optional] |
 | **id** | **string**| Desired unique identifier for new resource. | [optional] |
@@ -671,7 +673,7 @@ try {
 ## `privateResourcesDeleteByNamespace()`
 
 ```php
-privateResourcesDeleteByNamespace($namespace2, $namespace, $tenant_id, $owner_id)
+privateResourcesDeleteByNamespace($namespace, $tenant_id, $owner_id)
 ```
 
 Deletes all resources that use a specified namespace.
@@ -709,13 +711,12 @@ $apiInstance = new Aurigma\AssetStorage\Api\PrivateResourcesApi(
     new GuzzleHttp\Client(),
     $config
 );
-$namespace2 = 'namespace_example'; // string
 $namespace = 'namespace_example'; // string | Namespace value.
 $tenant_id = 56; // int | Tenant ID.
 $owner_id = 'owner_id_example'; // string | Private resources owner identifier.
 
 try {
-    $apiInstance->privateResourcesDeleteByNamespace($namespace2, $namespace, $tenant_id, $owner_id);
+    $apiInstance->privateResourcesDeleteByNamespace($namespace, $tenant_id, $owner_id);
 } catch (Exception $e) {
     echo 'Exception when calling PrivateResourcesApi->privateResourcesDeleteByNamespace: ', $e->getMessage(), PHP_EOL;
 }
@@ -725,8 +726,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **namespace2** | **string**|  | |
-| **namespace** | **string**| Namespace value. | [optional] |
+| **namespace** | **string**| Namespace value. | |
 | **tenant_id** | **int**| Tenant ID. | [optional] |
 | **owner_id** | **string**| Private resources owner identifier. | [optional] |
 
@@ -1311,7 +1311,7 @@ void (empty response body)
 ## `privateResourcesUpdate()`
 
 ```php
-privateResourcesUpdate($id, $tenant_id, $owner_id, $file, $namespace, $source_id, $type, $format, $anonymous_access, $name, $custom_fields): \Aurigma\AssetStorage\Model\ResourceDto
+privateResourcesUpdate($id, $strategy, $tenant_id, $owner_id, $file, $namespace, $source_id, $type, $format, $anonymous_access, $name, $custom_fields): \Aurigma\AssetStorage\Model\ResourceDto
 ```
 
 Updates the specified entity.
@@ -1350,6 +1350,7 @@ $apiInstance = new Aurigma\AssetStorage\Api\PrivateResourcesApi(
     $config
 );
 $id = 'id_example'; // string | Entity identifier.
+$strategy = new \Aurigma\AssetStorage\Model\\Aurigma\AssetStorage\Model\ConflictResolvingStrategy(); // \Aurigma\AssetStorage\Model\ConflictResolvingStrategy | Conflict resolving strategy.
 $tenant_id = 56; // int | Tenant ID.
 $owner_id = 'owner_id_example'; // string | Private storage owner identifier.
 $file = "/path/to/file.txt"; // \SplFileObject | File content.
@@ -1362,7 +1363,7 @@ $name = 'name_example'; // string | Entity name.
 $custom_fields = NULL; // array<string,mixed> | Entity custom attributes.
 
 try {
-    $result = $apiInstance->privateResourcesUpdate($id, $tenant_id, $owner_id, $file, $namespace, $source_id, $type, $format, $anonymous_access, $name, $custom_fields);
+    $result = $apiInstance->privateResourcesUpdate($id, $strategy, $tenant_id, $owner_id, $file, $namespace, $source_id, $type, $format, $anonymous_access, $name, $custom_fields);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PrivateResourcesApi->privateResourcesUpdate: ', $e->getMessage(), PHP_EOL;
@@ -1374,6 +1375,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **id** | **string**| Entity identifier. | |
+| **strategy** | [**\Aurigma\AssetStorage\Model\ConflictResolvingStrategy**](../Model/.md)| Conflict resolving strategy. | [optional] |
 | **tenant_id** | **int**| Tenant ID. | [optional] |
 | **owner_id** | **string**| Private storage owner identifier. | [optional] |
 | **file** | **\SplFileObject****\SplFileObject**| File content. | [optional] |

@@ -89,6 +89,9 @@ class DataSchemasApi
         'dataSchemasCopy' => [
             'application/json',
         ],
+        'dataSchemasCopyFolder' => [
+            'application/json',
+        ],
         'dataSchemasCreate' => [
             'multipart/form-data',
         ],
@@ -2028,6 +2031,465 @@ class DataSchemasApi
     }
 
     /**
+     * Operation dataSchemasCopyFolder
+     *
+     * Copies the specified folder.
+     *
+     * @param  string $id Folder identifier. (required)
+     * @param  string $path Desired path. (optional)
+     * @param  string $name Desired name. (optional)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
+     * @param  int $tenant_id Tenant ID. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dataSchemasCopyFolder'] to see the possible values for this operation
+     *
+     * @throws \Aurigma\AssetStorage\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Aurigma\AssetStorage\Model\FolderDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto
+     */
+    public function dataSchemasCopyFolder($id, $path = null, $name = null, $strategy = null, $tenant_id = null, string $contentType = self::contentTypes['dataSchemasCopyFolder'][0])
+    {
+        list($response) = $this->dataSchemasCopyFolderWithHttpInfo($id, $path, $name, $strategy, $tenant_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation dataSchemasCopyFolderWithHttpInfo
+     *
+     * Copies the specified folder.
+     *
+     * @param  string $id Folder identifier. (required)
+     * @param  string $path Desired path. (optional)
+     * @param  string $name Desired name. (optional)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
+     * @param  int $tenant_id Tenant ID. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dataSchemasCopyFolder'] to see the possible values for this operation
+     *
+     * @throws \Aurigma\AssetStorage\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Aurigma\AssetStorage\Model\FolderDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function dataSchemasCopyFolderWithHttpInfo($id, $path = null, $name = null, $strategy = null, $tenant_id = null, string $contentType = self::contentTypes['dataSchemasCopyFolder'][0])
+    {
+        $request = $this->dataSchemasCopyFolderRequest($id, $path, $name, $strategy, $tenant_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 201:
+                    if ('\Aurigma\AssetStorage\Model\FolderDto' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Aurigma\AssetStorage\Model\FolderDto' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Aurigma\AssetStorage\Model\FolderDto', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Aurigma\AssetStorage\Model\ProblemDetails' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Aurigma\AssetStorage\Model\ProblemDetails' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Aurigma\AssetStorage\Model\ProblemDetails', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 409:
+                    if ('\Aurigma\AssetStorage\Model\ConflictDto' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Aurigma\AssetStorage\Model\ConflictDto' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Aurigma\AssetStorage\Model\ConflictDto', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Aurigma\AssetStorage\Model\FolderDto';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 201:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Aurigma\AssetStorage\Model\FolderDto',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Aurigma\AssetStorage\Model\ProblemDetails',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Aurigma\AssetStorage\Model\ConflictDto',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation dataSchemasCopyFolderAsync
+     *
+     * Copies the specified folder.
+     *
+     * @param  string $id Folder identifier. (required)
+     * @param  string $path Desired path. (optional)
+     * @param  string $name Desired name. (optional)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
+     * @param  int $tenant_id Tenant ID. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dataSchemasCopyFolder'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function dataSchemasCopyFolderAsync($id, $path = null, $name = null, $strategy = null, $tenant_id = null, string $contentType = self::contentTypes['dataSchemasCopyFolder'][0])
+    {
+        return $this->dataSchemasCopyFolderAsyncWithHttpInfo($id, $path, $name, $strategy, $tenant_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation dataSchemasCopyFolderAsyncWithHttpInfo
+     *
+     * Copies the specified folder.
+     *
+     * @param  string $id Folder identifier. (required)
+     * @param  string $path Desired path. (optional)
+     * @param  string $name Desired name. (optional)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
+     * @param  int $tenant_id Tenant ID. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dataSchemasCopyFolder'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function dataSchemasCopyFolderAsyncWithHttpInfo($id, $path = null, $name = null, $strategy = null, $tenant_id = null, string $contentType = self::contentTypes['dataSchemasCopyFolder'][0])
+    {
+        $returnType = '\Aurigma\AssetStorage\Model\FolderDto';
+        $request = $this->dataSchemasCopyFolderRequest($id, $path, $name, $strategy, $tenant_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'dataSchemasCopyFolder'
+     *
+     * @param  string $id Folder identifier. (required)
+     * @param  string $path Desired path. (optional)
+     * @param  string $name Desired name. (optional)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
+     * @param  int $tenant_id Tenant ID. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dataSchemasCopyFolder'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function dataSchemasCopyFolderRequest($id, $path = null, $name = null, $strategy = null, $tenant_id = null, string $contentType = self::contentTypes['dataSchemasCopyFolder'][0])
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling dataSchemasCopyFolder'
+            );
+        }
+
+
+
+
+
+
+        $resourcePath = '/api/storage/v1/data-schemas/folders/{id}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $path,
+            'path', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $name,
+            'name', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $strategy,
+            'strategy', // param base name
+            'ConflictResolvingStrategy', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $tenant_id,
+            'tenantId', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('X-API-Key');
+        if ($apiKey !== null) {
+            $headers['X-API-Key'] = $apiKey;
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation dataSchemasCreate
      *
      * Creates a new entity.
@@ -2035,6 +2497,7 @@ class DataSchemasApi
      * @param  \SplFileObject $file File content. (required)
      * @param  string $path Parent folder full path. (required)
      * @param  string $name Entity name. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $metadata_fields metadata_fields (optional)
      * @param  array<string,mixed> $custom_fields Entity custom attributes. (optional)
@@ -2044,9 +2507,9 @@ class DataSchemasApi
      * @throws \InvalidArgumentException
      * @return \Aurigma\AssetStorage\Model\DataSchemaDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto|\Aurigma\AssetStorage\Model\ProblemDetails
      */
-    public function dataSchemasCreate($file, $path, $name, $tenant_id = null, $metadata_fields = null, $custom_fields = null, string $contentType = self::contentTypes['dataSchemasCreate'][0])
+    public function dataSchemasCreate($file, $path, $name, $strategy = null, $tenant_id = null, $metadata_fields = null, $custom_fields = null, string $contentType = self::contentTypes['dataSchemasCreate'][0])
     {
-        list($response) = $this->dataSchemasCreateWithHttpInfo($file, $path, $name, $tenant_id, $metadata_fields, $custom_fields, $contentType);
+        list($response) = $this->dataSchemasCreateWithHttpInfo($file, $path, $name, $strategy, $tenant_id, $metadata_fields, $custom_fields, $contentType);
         return $response;
     }
 
@@ -2058,6 +2521,7 @@ class DataSchemasApi
      * @param  \SplFileObject $file File content. (required)
      * @param  string $path Parent folder full path. (required)
      * @param  string $name Entity name. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $metadata_fields (optional)
      * @param  array<string,mixed> $custom_fields Entity custom attributes. (optional)
@@ -2067,9 +2531,9 @@ class DataSchemasApi
      * @throws \InvalidArgumentException
      * @return array of \Aurigma\AssetStorage\Model\DataSchemaDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto|\Aurigma\AssetStorage\Model\ProblemDetails, HTTP status code, HTTP response headers (array of strings)
      */
-    public function dataSchemasCreateWithHttpInfo($file, $path, $name, $tenant_id = null, $metadata_fields = null, $custom_fields = null, string $contentType = self::contentTypes['dataSchemasCreate'][0])
+    public function dataSchemasCreateWithHttpInfo($file, $path, $name, $strategy = null, $tenant_id = null, $metadata_fields = null, $custom_fields = null, string $contentType = self::contentTypes['dataSchemasCreate'][0])
     {
-        $request = $this->dataSchemasCreateRequest($file, $path, $name, $tenant_id, $metadata_fields, $custom_fields, $contentType);
+        $request = $this->dataSchemasCreateRequest($file, $path, $name, $strategy, $tenant_id, $metadata_fields, $custom_fields, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2292,6 +2756,7 @@ class DataSchemasApi
      * @param  \SplFileObject $file File content. (required)
      * @param  string $path Parent folder full path. (required)
      * @param  string $name Entity name. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $metadata_fields (optional)
      * @param  array<string,mixed> $custom_fields Entity custom attributes. (optional)
@@ -2300,9 +2765,9 @@ class DataSchemasApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function dataSchemasCreateAsync($file, $path, $name, $tenant_id = null, $metadata_fields = null, $custom_fields = null, string $contentType = self::contentTypes['dataSchemasCreate'][0])
+    public function dataSchemasCreateAsync($file, $path, $name, $strategy = null, $tenant_id = null, $metadata_fields = null, $custom_fields = null, string $contentType = self::contentTypes['dataSchemasCreate'][0])
     {
-        return $this->dataSchemasCreateAsyncWithHttpInfo($file, $path, $name, $tenant_id, $metadata_fields, $custom_fields, $contentType)
+        return $this->dataSchemasCreateAsyncWithHttpInfo($file, $path, $name, $strategy, $tenant_id, $metadata_fields, $custom_fields, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2318,6 +2783,7 @@ class DataSchemasApi
      * @param  \SplFileObject $file File content. (required)
      * @param  string $path Parent folder full path. (required)
      * @param  string $name Entity name. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $metadata_fields (optional)
      * @param  array<string,mixed> $custom_fields Entity custom attributes. (optional)
@@ -2326,10 +2792,10 @@ class DataSchemasApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function dataSchemasCreateAsyncWithHttpInfo($file, $path, $name, $tenant_id = null, $metadata_fields = null, $custom_fields = null, string $contentType = self::contentTypes['dataSchemasCreate'][0])
+    public function dataSchemasCreateAsyncWithHttpInfo($file, $path, $name, $strategy = null, $tenant_id = null, $metadata_fields = null, $custom_fields = null, string $contentType = self::contentTypes['dataSchemasCreate'][0])
     {
         $returnType = '\Aurigma\AssetStorage\Model\DataSchemaDto';
-        $request = $this->dataSchemasCreateRequest($file, $path, $name, $tenant_id, $metadata_fields, $custom_fields, $contentType);
+        $request = $this->dataSchemasCreateRequest($file, $path, $name, $strategy, $tenant_id, $metadata_fields, $custom_fields, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2373,6 +2839,7 @@ class DataSchemasApi
      * @param  \SplFileObject $file File content. (required)
      * @param  string $path Parent folder full path. (required)
      * @param  string $name Entity name. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $metadata_fields (optional)
      * @param  array<string,mixed> $custom_fields Entity custom attributes. (optional)
@@ -2381,7 +2848,7 @@ class DataSchemasApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function dataSchemasCreateRequest($file, $path, $name, $tenant_id = null, $metadata_fields = null, $custom_fields = null, string $contentType = self::contentTypes['dataSchemasCreate'][0])
+    public function dataSchemasCreateRequest($file, $path, $name, $strategy = null, $tenant_id = null, $metadata_fields = null, $custom_fields = null, string $contentType = self::contentTypes['dataSchemasCreate'][0])
     {
 
         // verify the required parameter 'file' is set
@@ -2412,6 +2879,7 @@ class DataSchemasApi
 
 
 
+
         $resourcePath = '/api/storage/v1/data-schemas';
         $formParams = [];
         $queryParams = [];
@@ -2419,6 +2887,15 @@ class DataSchemasApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $strategy,
+            'strategy', // param base name
+            'ConflictResolvingStrategy', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $tenant_id,
@@ -2540,6 +3017,7 @@ class DataSchemasApi
      *
      * Creates a new folder.
      *
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\CreateFolderDto $create_folder_dto Create operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dataSchemasCreateFolder'] to see the possible values for this operation
@@ -2548,9 +3026,9 @@ class DataSchemasApi
      * @throws \InvalidArgumentException
      * @return \Aurigma\AssetStorage\Model\FolderDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto
      */
-    public function dataSchemasCreateFolder($tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['dataSchemasCreateFolder'][0])
+    public function dataSchemasCreateFolder($strategy = null, $tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['dataSchemasCreateFolder'][0])
     {
-        list($response) = $this->dataSchemasCreateFolderWithHttpInfo($tenant_id, $create_folder_dto, $contentType);
+        list($response) = $this->dataSchemasCreateFolderWithHttpInfo($strategy, $tenant_id, $create_folder_dto, $contentType);
         return $response;
     }
 
@@ -2559,6 +3037,7 @@ class DataSchemasApi
      *
      * Creates a new folder.
      *
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\CreateFolderDto $create_folder_dto Create operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dataSchemasCreateFolder'] to see the possible values for this operation
@@ -2567,9 +3046,9 @@ class DataSchemasApi
      * @throws \InvalidArgumentException
      * @return array of \Aurigma\AssetStorage\Model\FolderDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto, HTTP status code, HTTP response headers (array of strings)
      */
-    public function dataSchemasCreateFolderWithHttpInfo($tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['dataSchemasCreateFolder'][0])
+    public function dataSchemasCreateFolderWithHttpInfo($strategy = null, $tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['dataSchemasCreateFolder'][0])
     {
-        $request = $this->dataSchemasCreateFolderRequest($tenant_id, $create_folder_dto, $contentType);
+        $request = $this->dataSchemasCreateFolderRequest($strategy, $tenant_id, $create_folder_dto, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2754,6 +3233,7 @@ class DataSchemasApi
      *
      * Creates a new folder.
      *
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\CreateFolderDto $create_folder_dto Create operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dataSchemasCreateFolder'] to see the possible values for this operation
@@ -2761,9 +3241,9 @@ class DataSchemasApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function dataSchemasCreateFolderAsync($tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['dataSchemasCreateFolder'][0])
+    public function dataSchemasCreateFolderAsync($strategy = null, $tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['dataSchemasCreateFolder'][0])
     {
-        return $this->dataSchemasCreateFolderAsyncWithHttpInfo($tenant_id, $create_folder_dto, $contentType)
+        return $this->dataSchemasCreateFolderAsyncWithHttpInfo($strategy, $tenant_id, $create_folder_dto, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2776,6 +3256,7 @@ class DataSchemasApi
      *
      * Creates a new folder.
      *
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\CreateFolderDto $create_folder_dto Create operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dataSchemasCreateFolder'] to see the possible values for this operation
@@ -2783,10 +3264,10 @@ class DataSchemasApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function dataSchemasCreateFolderAsyncWithHttpInfo($tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['dataSchemasCreateFolder'][0])
+    public function dataSchemasCreateFolderAsyncWithHttpInfo($strategy = null, $tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['dataSchemasCreateFolder'][0])
     {
         $returnType = '\Aurigma\AssetStorage\Model\FolderDto';
-        $request = $this->dataSchemasCreateFolderRequest($tenant_id, $create_folder_dto, $contentType);
+        $request = $this->dataSchemasCreateFolderRequest($strategy, $tenant_id, $create_folder_dto, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2827,6 +3308,7 @@ class DataSchemasApi
     /**
      * Create request for operation 'dataSchemasCreateFolder'
      *
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\CreateFolderDto $create_folder_dto Create operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dataSchemasCreateFolder'] to see the possible values for this operation
@@ -2834,8 +3316,9 @@ class DataSchemasApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function dataSchemasCreateFolderRequest($tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['dataSchemasCreateFolder'][0])
+    public function dataSchemasCreateFolderRequest($strategy = null, $tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['dataSchemasCreateFolder'][0])
     {
+
 
 
 
@@ -2847,6 +3330,15 @@ class DataSchemasApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $strategy,
+            'strategy', // param base name
+            'ConflictResolvingStrategy', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $tenant_id,
@@ -7092,6 +7584,7 @@ class DataSchemasApi
      * Updates the specified entity.
      *
      * @param  string $id Entity identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $metadata_fields metadata_fields (optional)
      * @param  \SplFileObject $file File content. (optional)
@@ -7104,9 +7597,9 @@ class DataSchemasApi
      * @throws \InvalidArgumentException
      * @return \Aurigma\AssetStorage\Model\DataSchemaDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto|\Aurigma\AssetStorage\Model\ProblemDetails
      */
-    public function dataSchemasUpdate($id, $tenant_id = null, $metadata_fields = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['dataSchemasUpdate'][0])
+    public function dataSchemasUpdate($id, $strategy = null, $tenant_id = null, $metadata_fields = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['dataSchemasUpdate'][0])
     {
-        list($response) = $this->dataSchemasUpdateWithHttpInfo($id, $tenant_id, $metadata_fields, $file, $path, $name, $custom_fields, $contentType);
+        list($response) = $this->dataSchemasUpdateWithHttpInfo($id, $strategy, $tenant_id, $metadata_fields, $file, $path, $name, $custom_fields, $contentType);
         return $response;
     }
 
@@ -7116,6 +7609,7 @@ class DataSchemasApi
      * Updates the specified entity.
      *
      * @param  string $id Entity identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $metadata_fields (optional)
      * @param  \SplFileObject $file File content. (optional)
@@ -7128,9 +7622,9 @@ class DataSchemasApi
      * @throws \InvalidArgumentException
      * @return array of \Aurigma\AssetStorage\Model\DataSchemaDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto|\Aurigma\AssetStorage\Model\ProblemDetails, HTTP status code, HTTP response headers (array of strings)
      */
-    public function dataSchemasUpdateWithHttpInfo($id, $tenant_id = null, $metadata_fields = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['dataSchemasUpdate'][0])
+    public function dataSchemasUpdateWithHttpInfo($id, $strategy = null, $tenant_id = null, $metadata_fields = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['dataSchemasUpdate'][0])
     {
-        $request = $this->dataSchemasUpdateRequest($id, $tenant_id, $metadata_fields, $file, $path, $name, $custom_fields, $contentType);
+        $request = $this->dataSchemasUpdateRequest($id, $strategy, $tenant_id, $metadata_fields, $file, $path, $name, $custom_fields, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7351,6 +7845,7 @@ class DataSchemasApi
      * Updates the specified entity.
      *
      * @param  string $id Entity identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $metadata_fields (optional)
      * @param  \SplFileObject $file File content. (optional)
@@ -7362,9 +7857,9 @@ class DataSchemasApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function dataSchemasUpdateAsync($id, $tenant_id = null, $metadata_fields = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['dataSchemasUpdate'][0])
+    public function dataSchemasUpdateAsync($id, $strategy = null, $tenant_id = null, $metadata_fields = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['dataSchemasUpdate'][0])
     {
-        return $this->dataSchemasUpdateAsyncWithHttpInfo($id, $tenant_id, $metadata_fields, $file, $path, $name, $custom_fields, $contentType)
+        return $this->dataSchemasUpdateAsyncWithHttpInfo($id, $strategy, $tenant_id, $metadata_fields, $file, $path, $name, $custom_fields, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7378,6 +7873,7 @@ class DataSchemasApi
      * Updates the specified entity.
      *
      * @param  string $id Entity identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $metadata_fields (optional)
      * @param  \SplFileObject $file File content. (optional)
@@ -7389,10 +7885,10 @@ class DataSchemasApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function dataSchemasUpdateAsyncWithHttpInfo($id, $tenant_id = null, $metadata_fields = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['dataSchemasUpdate'][0])
+    public function dataSchemasUpdateAsyncWithHttpInfo($id, $strategy = null, $tenant_id = null, $metadata_fields = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['dataSchemasUpdate'][0])
     {
         $returnType = '\Aurigma\AssetStorage\Model\DataSchemaDto';
-        $request = $this->dataSchemasUpdateRequest($id, $tenant_id, $metadata_fields, $file, $path, $name, $custom_fields, $contentType);
+        $request = $this->dataSchemasUpdateRequest($id, $strategy, $tenant_id, $metadata_fields, $file, $path, $name, $custom_fields, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7434,6 +7930,7 @@ class DataSchemasApi
      * Create request for operation 'dataSchemasUpdate'
      *
      * @param  string $id Entity identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $metadata_fields (optional)
      * @param  \SplFileObject $file File content. (optional)
@@ -7445,7 +7942,7 @@ class DataSchemasApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function dataSchemasUpdateRequest($id, $tenant_id = null, $metadata_fields = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['dataSchemasUpdate'][0])
+    public function dataSchemasUpdateRequest($id, $strategy = null, $tenant_id = null, $metadata_fields = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['dataSchemasUpdate'][0])
     {
 
         // verify the required parameter 'id' is set
@@ -7454,6 +7951,7 @@ class DataSchemasApi
                 'Missing the required parameter $id when calling dataSchemasUpdate'
             );
         }
+
 
 
 
@@ -7472,6 +7970,15 @@ class DataSchemasApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $strategy,
+            'strategy', // param base name
+            'ConflictResolvingStrategy', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $tenant_id,
@@ -7602,6 +8109,7 @@ class DataSchemasApi
      * Updates the specified folder.
      *
      * @param  string $id Folder identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\UpdateFolderDto $update_folder_dto Operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dataSchemasUpdateFolder'] to see the possible values for this operation
@@ -7610,9 +8118,9 @@ class DataSchemasApi
      * @throws \InvalidArgumentException
      * @return \Aurigma\AssetStorage\Model\FolderDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto
      */
-    public function dataSchemasUpdateFolder($id, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['dataSchemasUpdateFolder'][0])
+    public function dataSchemasUpdateFolder($id, $strategy = null, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['dataSchemasUpdateFolder'][0])
     {
-        list($response) = $this->dataSchemasUpdateFolderWithHttpInfo($id, $tenant_id, $update_folder_dto, $contentType);
+        list($response) = $this->dataSchemasUpdateFolderWithHttpInfo($id, $strategy, $tenant_id, $update_folder_dto, $contentType);
         return $response;
     }
 
@@ -7622,6 +8130,7 @@ class DataSchemasApi
      * Updates the specified folder.
      *
      * @param  string $id Folder identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\UpdateFolderDto $update_folder_dto Operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dataSchemasUpdateFolder'] to see the possible values for this operation
@@ -7630,9 +8139,9 @@ class DataSchemasApi
      * @throws \InvalidArgumentException
      * @return array of \Aurigma\AssetStorage\Model\FolderDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto, HTTP status code, HTTP response headers (array of strings)
      */
-    public function dataSchemasUpdateFolderWithHttpInfo($id, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['dataSchemasUpdateFolder'][0])
+    public function dataSchemasUpdateFolderWithHttpInfo($id, $strategy = null, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['dataSchemasUpdateFolder'][0])
     {
-        $request = $this->dataSchemasUpdateFolderRequest($id, $tenant_id, $update_folder_dto, $contentType);
+        $request = $this->dataSchemasUpdateFolderRequest($id, $strategy, $tenant_id, $update_folder_dto, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7818,6 +8327,7 @@ class DataSchemasApi
      * Updates the specified folder.
      *
      * @param  string $id Folder identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\UpdateFolderDto $update_folder_dto Operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dataSchemasUpdateFolder'] to see the possible values for this operation
@@ -7825,9 +8335,9 @@ class DataSchemasApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function dataSchemasUpdateFolderAsync($id, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['dataSchemasUpdateFolder'][0])
+    public function dataSchemasUpdateFolderAsync($id, $strategy = null, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['dataSchemasUpdateFolder'][0])
     {
-        return $this->dataSchemasUpdateFolderAsyncWithHttpInfo($id, $tenant_id, $update_folder_dto, $contentType)
+        return $this->dataSchemasUpdateFolderAsyncWithHttpInfo($id, $strategy, $tenant_id, $update_folder_dto, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7841,6 +8351,7 @@ class DataSchemasApi
      * Updates the specified folder.
      *
      * @param  string $id Folder identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\UpdateFolderDto $update_folder_dto Operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dataSchemasUpdateFolder'] to see the possible values for this operation
@@ -7848,10 +8359,10 @@ class DataSchemasApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function dataSchemasUpdateFolderAsyncWithHttpInfo($id, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['dataSchemasUpdateFolder'][0])
+    public function dataSchemasUpdateFolderAsyncWithHttpInfo($id, $strategy = null, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['dataSchemasUpdateFolder'][0])
     {
         $returnType = '\Aurigma\AssetStorage\Model\FolderDto';
-        $request = $this->dataSchemasUpdateFolderRequest($id, $tenant_id, $update_folder_dto, $contentType);
+        $request = $this->dataSchemasUpdateFolderRequest($id, $strategy, $tenant_id, $update_folder_dto, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7893,6 +8404,7 @@ class DataSchemasApi
      * Create request for operation 'dataSchemasUpdateFolder'
      *
      * @param  string $id Folder identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\UpdateFolderDto $update_folder_dto Operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['dataSchemasUpdateFolder'] to see the possible values for this operation
@@ -7900,7 +8412,7 @@ class DataSchemasApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function dataSchemasUpdateFolderRequest($id, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['dataSchemasUpdateFolder'][0])
+    public function dataSchemasUpdateFolderRequest($id, $strategy = null, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['dataSchemasUpdateFolder'][0])
     {
 
         // verify the required parameter 'id' is set
@@ -7913,6 +8425,7 @@ class DataSchemasApi
 
 
 
+
         $resourcePath = '/api/storage/v1/data-schemas/folders/{id}';
         $formParams = [];
         $queryParams = [];
@@ -7920,6 +8433,15 @@ class DataSchemasApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $strategy,
+            'strategy', // param base name
+            'ConflictResolvingStrategy', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $tenant_id,

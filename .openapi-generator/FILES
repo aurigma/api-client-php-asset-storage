@@ -4,6 +4,7 @@
 docs/Api/ArtifactsApi.md
 docs/Api/BuildInfoApi.md
 docs/Api/ColorProfilesApi.md
+docs/Api/DataAttributesApi.md
 docs/Api/DataSchemasApi.md
 docs/Api/DataSetsApi.md
 docs/Api/DesignsApi.md
@@ -49,6 +50,9 @@ docs/Model/CreateTenantDto.md
 docs/Model/CreateTenantDtoSettings.md
 docs/Model/CustomFieldsChangesInput.md
 docs/Model/CustomFieldsUpdateStrategy.md
+docs/Model/DataAttributeDto.md
+docs/Model/DataAttributeDtoMetadata.md
+docs/Model/DataAttributeMetadata.md
 docs/Model/DataSchemaDto.md
 docs/Model/DataSchemaDtoMetadata.md
 docs/Model/DataSchemaMetadata.md
@@ -67,6 +71,7 @@ docs/Model/DocumentFormatType.md
 docs/Model/DocumentType.md
 docs/Model/FileStorageInfoDto.md
 docs/Model/FolderContentOfColorProfileDto.md
+docs/Model/FolderContentOfDataAttributeDto.md
 docs/Model/FolderContentOfDataSchemaDto.md
 docs/Model/FolderContentOfDataSetDto.md
 docs/Model/FolderContentOfDesignDto.md
@@ -91,6 +96,7 @@ docs/Model/MockupMetadataDto.md
 docs/Model/MockupType.md
 docs/Model/PagedOfArtifactDto.md
 docs/Model/PagedOfColorProfileDto.md
+docs/Model/PagedOfDataAttributeDto.md
 docs/Model/PagedOfDataSchemaDto.md
 docs/Model/PagedOfDataSetDto.md
 docs/Model/PagedOfDesignDto.md
@@ -122,6 +128,7 @@ lib/ApiException.php
 lib/Api/ArtifactsApi.php
 lib/Api/BuildInfoApi.php
 lib/Api/ColorProfilesApi.php
+lib/Api/DataAttributesApi.php
 lib/Api/DataSchemasApi.php
 lib/Api/DataSetsApi.php
 lib/Api/DesignsApi.php
@@ -169,6 +176,9 @@ lib/Model/CreateTenantDto.php
 lib/Model/CreateTenantDtoSettings.php
 lib/Model/CustomFieldsChangesInput.php
 lib/Model/CustomFieldsUpdateStrategy.php
+lib/Model/DataAttributeDto.php
+lib/Model/DataAttributeDtoMetadata.php
+lib/Model/DataAttributeMetadata.php
 lib/Model/DataSchemaDto.php
 lib/Model/DataSchemaDtoMetadata.php
 lib/Model/DataSchemaMetadata.php
@@ -187,6 +197,7 @@ lib/Model/DocumentFormatType.php
 lib/Model/DocumentType.php
 lib/Model/FileStorageInfoDto.php
 lib/Model/FolderContentOfColorProfileDto.php
+lib/Model/FolderContentOfDataAttributeDto.php
 lib/Model/FolderContentOfDataSchemaDto.php
 lib/Model/FolderContentOfDataSetDto.php
 lib/Model/FolderContentOfDesignDto.php
@@ -212,6 +223,7 @@ lib/Model/MockupType.php
 lib/Model/ModelInterface.php
 lib/Model/PagedOfArtifactDto.php
 lib/Model/PagedOfColorProfileDto.php
+lib/Model/PagedOfDataAttributeDto.php
 lib/Model/PagedOfDataSchemaDto.php
 lib/Model/PagedOfDataSetDto.php
 lib/Model/PagedOfDesignDto.php

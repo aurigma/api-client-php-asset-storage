@@ -92,6 +92,9 @@ class DesignsApi
         'designsCopy' => [
             'application/json',
         ],
+        'designsCopyFolder' => [
+            'application/json',
+        ],
         'designsCreate' => [
             'multipart/form-data',
         ],
@@ -2547,6 +2550,465 @@ class DesignsApi
     }
 
     /**
+     * Operation designsCopyFolder
+     *
+     * Copies the specified folder.
+     *
+     * @param  string $id Folder identifier. (required)
+     * @param  string $path Desired path. (optional)
+     * @param  string $name Desired name. (optional)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
+     * @param  int $tenant_id Tenant ID. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['designsCopyFolder'] to see the possible values for this operation
+     *
+     * @throws \Aurigma\AssetStorage\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Aurigma\AssetStorage\Model\FolderDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto
+     */
+    public function designsCopyFolder($id, $path = null, $name = null, $strategy = null, $tenant_id = null, string $contentType = self::contentTypes['designsCopyFolder'][0])
+    {
+        list($response) = $this->designsCopyFolderWithHttpInfo($id, $path, $name, $strategy, $tenant_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation designsCopyFolderWithHttpInfo
+     *
+     * Copies the specified folder.
+     *
+     * @param  string $id Folder identifier. (required)
+     * @param  string $path Desired path. (optional)
+     * @param  string $name Desired name. (optional)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
+     * @param  int $tenant_id Tenant ID. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['designsCopyFolder'] to see the possible values for this operation
+     *
+     * @throws \Aurigma\AssetStorage\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Aurigma\AssetStorage\Model\FolderDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function designsCopyFolderWithHttpInfo($id, $path = null, $name = null, $strategy = null, $tenant_id = null, string $contentType = self::contentTypes['designsCopyFolder'][0])
+    {
+        $request = $this->designsCopyFolderRequest($id, $path, $name, $strategy, $tenant_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 201:
+                    if ('\Aurigma\AssetStorage\Model\FolderDto' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Aurigma\AssetStorage\Model\FolderDto' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Aurigma\AssetStorage\Model\FolderDto', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Aurigma\AssetStorage\Model\ProblemDetails' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Aurigma\AssetStorage\Model\ProblemDetails' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Aurigma\AssetStorage\Model\ProblemDetails', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 409:
+                    if ('\Aurigma\AssetStorage\Model\ConflictDto' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Aurigma\AssetStorage\Model\ConflictDto' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Aurigma\AssetStorage\Model\ConflictDto', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Aurigma\AssetStorage\Model\FolderDto';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 201:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Aurigma\AssetStorage\Model\FolderDto',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Aurigma\AssetStorage\Model\ProblemDetails',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Aurigma\AssetStorage\Model\ConflictDto',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation designsCopyFolderAsync
+     *
+     * Copies the specified folder.
+     *
+     * @param  string $id Folder identifier. (required)
+     * @param  string $path Desired path. (optional)
+     * @param  string $name Desired name. (optional)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
+     * @param  int $tenant_id Tenant ID. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['designsCopyFolder'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function designsCopyFolderAsync($id, $path = null, $name = null, $strategy = null, $tenant_id = null, string $contentType = self::contentTypes['designsCopyFolder'][0])
+    {
+        return $this->designsCopyFolderAsyncWithHttpInfo($id, $path, $name, $strategy, $tenant_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation designsCopyFolderAsyncWithHttpInfo
+     *
+     * Copies the specified folder.
+     *
+     * @param  string $id Folder identifier. (required)
+     * @param  string $path Desired path. (optional)
+     * @param  string $name Desired name. (optional)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
+     * @param  int $tenant_id Tenant ID. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['designsCopyFolder'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function designsCopyFolderAsyncWithHttpInfo($id, $path = null, $name = null, $strategy = null, $tenant_id = null, string $contentType = self::contentTypes['designsCopyFolder'][0])
+    {
+        $returnType = '\Aurigma\AssetStorage\Model\FolderDto';
+        $request = $this->designsCopyFolderRequest($id, $path, $name, $strategy, $tenant_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'designsCopyFolder'
+     *
+     * @param  string $id Folder identifier. (required)
+     * @param  string $path Desired path. (optional)
+     * @param  string $name Desired name. (optional)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
+     * @param  int $tenant_id Tenant ID. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['designsCopyFolder'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function designsCopyFolderRequest($id, $path = null, $name = null, $strategy = null, $tenant_id = null, string $contentType = self::contentTypes['designsCopyFolder'][0])
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling designsCopyFolder'
+            );
+        }
+
+
+
+
+
+
+        $resourcePath = '/api/storage/v1/designs/folders/{id}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $path,
+            'path', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $name,
+            'name', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $strategy,
+            'strategy', // param base name
+            'ConflictResolvingStrategy', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $tenant_id,
+            'tenantId', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('X-API-Key');
+        if ($apiKey !== null) {
+            $headers['X-API-Key'] = $apiKey;
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation designsCreate
      *
      * Creates a new entity.
@@ -2554,6 +3016,7 @@ class DesignsApi
      * @param  \SplFileObject $file File content. (required)
      * @param  string $path Parent folder full path. (required)
      * @param  string $name Entity name. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $id Desired unique design identifier for a new design. (optional)
      * @param  \Aurigma\AssetStorage\Model\DesignFontMetadata[] $metadata_fonts metadata_fonts (optional)
@@ -2575,9 +3038,9 @@ class DesignsApi
      * @throws \InvalidArgumentException
      * @return \Aurigma\AssetStorage\Model\DesignDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto|\Aurigma\AssetStorage\Model\ProblemDetails
      */
-    public function designsCreate($file, $path, $name, $tenant_id = null, $id = null, $metadata_fonts = null, $metadata_surfaces = null, $metadata_print_areas = null, $metadata_has_data_schema = null, $metadata_data_schema_id = null, $metadata_data_schema_name = null, $metadata_has_toggle_set = null, $metadata_toggle_set_id = null, $metadata_toggle_set_name = null, $metadata_has_palettes = null, $metadata_palettes = null, $has_problems = null, $custom_fields = null, string $contentType = self::contentTypes['designsCreate'][0])
+    public function designsCreate($file, $path, $name, $strategy = null, $tenant_id = null, $id = null, $metadata_fonts = null, $metadata_surfaces = null, $metadata_print_areas = null, $metadata_has_data_schema = null, $metadata_data_schema_id = null, $metadata_data_schema_name = null, $metadata_has_toggle_set = null, $metadata_toggle_set_id = null, $metadata_toggle_set_name = null, $metadata_has_palettes = null, $metadata_palettes = null, $has_problems = null, $custom_fields = null, string $contentType = self::contentTypes['designsCreate'][0])
     {
-        list($response) = $this->designsCreateWithHttpInfo($file, $path, $name, $tenant_id, $id, $metadata_fonts, $metadata_surfaces, $metadata_print_areas, $metadata_has_data_schema, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_has_toggle_set, $metadata_toggle_set_id, $metadata_toggle_set_name, $metadata_has_palettes, $metadata_palettes, $has_problems, $custom_fields, $contentType);
+        list($response) = $this->designsCreateWithHttpInfo($file, $path, $name, $strategy, $tenant_id, $id, $metadata_fonts, $metadata_surfaces, $metadata_print_areas, $metadata_has_data_schema, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_has_toggle_set, $metadata_toggle_set_id, $metadata_toggle_set_name, $metadata_has_palettes, $metadata_palettes, $has_problems, $custom_fields, $contentType);
         return $response;
     }
 
@@ -2589,6 +3052,7 @@ class DesignsApi
      * @param  \SplFileObject $file File content. (required)
      * @param  string $path Parent folder full path. (required)
      * @param  string $name Entity name. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $id Desired unique design identifier for a new design. (optional)
      * @param  \Aurigma\AssetStorage\Model\DesignFontMetadata[] $metadata_fonts (optional)
@@ -2610,9 +3074,9 @@ class DesignsApi
      * @throws \InvalidArgumentException
      * @return array of \Aurigma\AssetStorage\Model\DesignDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto|\Aurigma\AssetStorage\Model\ProblemDetails, HTTP status code, HTTP response headers (array of strings)
      */
-    public function designsCreateWithHttpInfo($file, $path, $name, $tenant_id = null, $id = null, $metadata_fonts = null, $metadata_surfaces = null, $metadata_print_areas = null, $metadata_has_data_schema = null, $metadata_data_schema_id = null, $metadata_data_schema_name = null, $metadata_has_toggle_set = null, $metadata_toggle_set_id = null, $metadata_toggle_set_name = null, $metadata_has_palettes = null, $metadata_palettes = null, $has_problems = null, $custom_fields = null, string $contentType = self::contentTypes['designsCreate'][0])
+    public function designsCreateWithHttpInfo($file, $path, $name, $strategy = null, $tenant_id = null, $id = null, $metadata_fonts = null, $metadata_surfaces = null, $metadata_print_areas = null, $metadata_has_data_schema = null, $metadata_data_schema_id = null, $metadata_data_schema_name = null, $metadata_has_toggle_set = null, $metadata_toggle_set_id = null, $metadata_toggle_set_name = null, $metadata_has_palettes = null, $metadata_palettes = null, $has_problems = null, $custom_fields = null, string $contentType = self::contentTypes['designsCreate'][0])
     {
-        $request = $this->designsCreateRequest($file, $path, $name, $tenant_id, $id, $metadata_fonts, $metadata_surfaces, $metadata_print_areas, $metadata_has_data_schema, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_has_toggle_set, $metadata_toggle_set_id, $metadata_toggle_set_name, $metadata_has_palettes, $metadata_palettes, $has_problems, $custom_fields, $contentType);
+        $request = $this->designsCreateRequest($file, $path, $name, $strategy, $tenant_id, $id, $metadata_fonts, $metadata_surfaces, $metadata_print_areas, $metadata_has_data_schema, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_has_toggle_set, $metadata_toggle_set_id, $metadata_toggle_set_name, $metadata_has_palettes, $metadata_palettes, $has_problems, $custom_fields, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2835,6 +3299,7 @@ class DesignsApi
      * @param  \SplFileObject $file File content. (required)
      * @param  string $path Parent folder full path. (required)
      * @param  string $name Entity name. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $id Desired unique design identifier for a new design. (optional)
      * @param  \Aurigma\AssetStorage\Model\DesignFontMetadata[] $metadata_fonts (optional)
@@ -2855,9 +3320,9 @@ class DesignsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function designsCreateAsync($file, $path, $name, $tenant_id = null, $id = null, $metadata_fonts = null, $metadata_surfaces = null, $metadata_print_areas = null, $metadata_has_data_schema = null, $metadata_data_schema_id = null, $metadata_data_schema_name = null, $metadata_has_toggle_set = null, $metadata_toggle_set_id = null, $metadata_toggle_set_name = null, $metadata_has_palettes = null, $metadata_palettes = null, $has_problems = null, $custom_fields = null, string $contentType = self::contentTypes['designsCreate'][0])
+    public function designsCreateAsync($file, $path, $name, $strategy = null, $tenant_id = null, $id = null, $metadata_fonts = null, $metadata_surfaces = null, $metadata_print_areas = null, $metadata_has_data_schema = null, $metadata_data_schema_id = null, $metadata_data_schema_name = null, $metadata_has_toggle_set = null, $metadata_toggle_set_id = null, $metadata_toggle_set_name = null, $metadata_has_palettes = null, $metadata_palettes = null, $has_problems = null, $custom_fields = null, string $contentType = self::contentTypes['designsCreate'][0])
     {
-        return $this->designsCreateAsyncWithHttpInfo($file, $path, $name, $tenant_id, $id, $metadata_fonts, $metadata_surfaces, $metadata_print_areas, $metadata_has_data_schema, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_has_toggle_set, $metadata_toggle_set_id, $metadata_toggle_set_name, $metadata_has_palettes, $metadata_palettes, $has_problems, $custom_fields, $contentType)
+        return $this->designsCreateAsyncWithHttpInfo($file, $path, $name, $strategy, $tenant_id, $id, $metadata_fonts, $metadata_surfaces, $metadata_print_areas, $metadata_has_data_schema, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_has_toggle_set, $metadata_toggle_set_id, $metadata_toggle_set_name, $metadata_has_palettes, $metadata_palettes, $has_problems, $custom_fields, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2873,6 +3338,7 @@ class DesignsApi
      * @param  \SplFileObject $file File content. (required)
      * @param  string $path Parent folder full path. (required)
      * @param  string $name Entity name. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $id Desired unique design identifier for a new design. (optional)
      * @param  \Aurigma\AssetStorage\Model\DesignFontMetadata[] $metadata_fonts (optional)
@@ -2893,10 +3359,10 @@ class DesignsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function designsCreateAsyncWithHttpInfo($file, $path, $name, $tenant_id = null, $id = null, $metadata_fonts = null, $metadata_surfaces = null, $metadata_print_areas = null, $metadata_has_data_schema = null, $metadata_data_schema_id = null, $metadata_data_schema_name = null, $metadata_has_toggle_set = null, $metadata_toggle_set_id = null, $metadata_toggle_set_name = null, $metadata_has_palettes = null, $metadata_palettes = null, $has_problems = null, $custom_fields = null, string $contentType = self::contentTypes['designsCreate'][0])
+    public function designsCreateAsyncWithHttpInfo($file, $path, $name, $strategy = null, $tenant_id = null, $id = null, $metadata_fonts = null, $metadata_surfaces = null, $metadata_print_areas = null, $metadata_has_data_schema = null, $metadata_data_schema_id = null, $metadata_data_schema_name = null, $metadata_has_toggle_set = null, $metadata_toggle_set_id = null, $metadata_toggle_set_name = null, $metadata_has_palettes = null, $metadata_palettes = null, $has_problems = null, $custom_fields = null, string $contentType = self::contentTypes['designsCreate'][0])
     {
         $returnType = '\Aurigma\AssetStorage\Model\DesignDto';
-        $request = $this->designsCreateRequest($file, $path, $name, $tenant_id, $id, $metadata_fonts, $metadata_surfaces, $metadata_print_areas, $metadata_has_data_schema, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_has_toggle_set, $metadata_toggle_set_id, $metadata_toggle_set_name, $metadata_has_palettes, $metadata_palettes, $has_problems, $custom_fields, $contentType);
+        $request = $this->designsCreateRequest($file, $path, $name, $strategy, $tenant_id, $id, $metadata_fonts, $metadata_surfaces, $metadata_print_areas, $metadata_has_data_schema, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_has_toggle_set, $metadata_toggle_set_id, $metadata_toggle_set_name, $metadata_has_palettes, $metadata_palettes, $has_problems, $custom_fields, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2940,6 +3406,7 @@ class DesignsApi
      * @param  \SplFileObject $file File content. (required)
      * @param  string $path Parent folder full path. (required)
      * @param  string $name Entity name. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $id Desired unique design identifier for a new design. (optional)
      * @param  \Aurigma\AssetStorage\Model\DesignFontMetadata[] $metadata_fonts (optional)
@@ -2960,7 +3427,7 @@ class DesignsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function designsCreateRequest($file, $path, $name, $tenant_id = null, $id = null, $metadata_fonts = null, $metadata_surfaces = null, $metadata_print_areas = null, $metadata_has_data_schema = null, $metadata_data_schema_id = null, $metadata_data_schema_name = null, $metadata_has_toggle_set = null, $metadata_toggle_set_id = null, $metadata_toggle_set_name = null, $metadata_has_palettes = null, $metadata_palettes = null, $has_problems = null, $custom_fields = null, string $contentType = self::contentTypes['designsCreate'][0])
+    public function designsCreateRequest($file, $path, $name, $strategy = null, $tenant_id = null, $id = null, $metadata_fonts = null, $metadata_surfaces = null, $metadata_print_areas = null, $metadata_has_data_schema = null, $metadata_data_schema_id = null, $metadata_data_schema_name = null, $metadata_has_toggle_set = null, $metadata_toggle_set_id = null, $metadata_toggle_set_name = null, $metadata_has_palettes = null, $metadata_palettes = null, $has_problems = null, $custom_fields = null, string $contentType = self::contentTypes['designsCreate'][0])
     {
 
         // verify the required parameter 'file' is set
@@ -3003,6 +3470,7 @@ class DesignsApi
 
 
 
+
         $resourcePath = '/api/storage/v1/designs';
         $formParams = [];
         $queryParams = [];
@@ -3010,6 +3478,15 @@ class DesignsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $strategy,
+            'strategy', // param base name
+            'ConflictResolvingStrategy', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $tenant_id,
@@ -3179,6 +3656,7 @@ class DesignsApi
      *
      * Creates a new folder.
      *
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\CreateFolderDto $create_folder_dto Create operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['designsCreateFolder'] to see the possible values for this operation
@@ -3187,9 +3665,9 @@ class DesignsApi
      * @throws \InvalidArgumentException
      * @return \Aurigma\AssetStorage\Model\FolderDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto
      */
-    public function designsCreateFolder($tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['designsCreateFolder'][0])
+    public function designsCreateFolder($strategy = null, $tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['designsCreateFolder'][0])
     {
-        list($response) = $this->designsCreateFolderWithHttpInfo($tenant_id, $create_folder_dto, $contentType);
+        list($response) = $this->designsCreateFolderWithHttpInfo($strategy, $tenant_id, $create_folder_dto, $contentType);
         return $response;
     }
 
@@ -3198,6 +3676,7 @@ class DesignsApi
      *
      * Creates a new folder.
      *
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\CreateFolderDto $create_folder_dto Create operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['designsCreateFolder'] to see the possible values for this operation
@@ -3206,9 +3685,9 @@ class DesignsApi
      * @throws \InvalidArgumentException
      * @return array of \Aurigma\AssetStorage\Model\FolderDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto, HTTP status code, HTTP response headers (array of strings)
      */
-    public function designsCreateFolderWithHttpInfo($tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['designsCreateFolder'][0])
+    public function designsCreateFolderWithHttpInfo($strategy = null, $tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['designsCreateFolder'][0])
     {
-        $request = $this->designsCreateFolderRequest($tenant_id, $create_folder_dto, $contentType);
+        $request = $this->designsCreateFolderRequest($strategy, $tenant_id, $create_folder_dto, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3393,6 +3872,7 @@ class DesignsApi
      *
      * Creates a new folder.
      *
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\CreateFolderDto $create_folder_dto Create operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['designsCreateFolder'] to see the possible values for this operation
@@ -3400,9 +3880,9 @@ class DesignsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function designsCreateFolderAsync($tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['designsCreateFolder'][0])
+    public function designsCreateFolderAsync($strategy = null, $tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['designsCreateFolder'][0])
     {
-        return $this->designsCreateFolderAsyncWithHttpInfo($tenant_id, $create_folder_dto, $contentType)
+        return $this->designsCreateFolderAsyncWithHttpInfo($strategy, $tenant_id, $create_folder_dto, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3415,6 +3895,7 @@ class DesignsApi
      *
      * Creates a new folder.
      *
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\CreateFolderDto $create_folder_dto Create operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['designsCreateFolder'] to see the possible values for this operation
@@ -3422,10 +3903,10 @@ class DesignsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function designsCreateFolderAsyncWithHttpInfo($tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['designsCreateFolder'][0])
+    public function designsCreateFolderAsyncWithHttpInfo($strategy = null, $tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['designsCreateFolder'][0])
     {
         $returnType = '\Aurigma\AssetStorage\Model\FolderDto';
-        $request = $this->designsCreateFolderRequest($tenant_id, $create_folder_dto, $contentType);
+        $request = $this->designsCreateFolderRequest($strategy, $tenant_id, $create_folder_dto, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3466,6 +3947,7 @@ class DesignsApi
     /**
      * Create request for operation 'designsCreateFolder'
      *
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\CreateFolderDto $create_folder_dto Create operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['designsCreateFolder'] to see the possible values for this operation
@@ -3473,8 +3955,9 @@ class DesignsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function designsCreateFolderRequest($tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['designsCreateFolder'][0])
+    public function designsCreateFolderRequest($strategy = null, $tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['designsCreateFolder'][0])
     {
+
 
 
 
@@ -3486,6 +3969,15 @@ class DesignsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $strategy,
+            'strategy', // param base name
+            'ConflictResolvingStrategy', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $tenant_id,
@@ -7806,6 +8298,7 @@ class DesignsApi
      * Updates the specified entity.
      *
      * @param  string $id Entity identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\DesignFontMetadata[] $metadata_fonts metadata_fonts (optional)
      * @param  \Aurigma\AssetStorage\Model\DesignSurfaceMetadata[] $metadata_surfaces metadata_surfaces (optional)
@@ -7829,9 +8322,9 @@ class DesignsApi
      * @throws \InvalidArgumentException
      * @return \Aurigma\AssetStorage\Model\DesignDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto|\Aurigma\AssetStorage\Model\ProblemDetails
      */
-    public function designsUpdate($id, $tenant_id = null, $metadata_fonts = null, $metadata_surfaces = null, $metadata_print_areas = null, $metadata_has_data_schema = null, $metadata_data_schema_id = null, $metadata_data_schema_name = null, $metadata_has_toggle_set = null, $metadata_toggle_set_id = null, $metadata_toggle_set_name = null, $metadata_has_palettes = null, $metadata_palettes = null, $has_problems = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['designsUpdate'][0])
+    public function designsUpdate($id, $strategy = null, $tenant_id = null, $metadata_fonts = null, $metadata_surfaces = null, $metadata_print_areas = null, $metadata_has_data_schema = null, $metadata_data_schema_id = null, $metadata_data_schema_name = null, $metadata_has_toggle_set = null, $metadata_toggle_set_id = null, $metadata_toggle_set_name = null, $metadata_has_palettes = null, $metadata_palettes = null, $has_problems = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['designsUpdate'][0])
     {
-        list($response) = $this->designsUpdateWithHttpInfo($id, $tenant_id, $metadata_fonts, $metadata_surfaces, $metadata_print_areas, $metadata_has_data_schema, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_has_toggle_set, $metadata_toggle_set_id, $metadata_toggle_set_name, $metadata_has_palettes, $metadata_palettes, $has_problems, $file, $path, $name, $custom_fields, $contentType);
+        list($response) = $this->designsUpdateWithHttpInfo($id, $strategy, $tenant_id, $metadata_fonts, $metadata_surfaces, $metadata_print_areas, $metadata_has_data_schema, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_has_toggle_set, $metadata_toggle_set_id, $metadata_toggle_set_name, $metadata_has_palettes, $metadata_palettes, $has_problems, $file, $path, $name, $custom_fields, $contentType);
         return $response;
     }
 
@@ -7841,6 +8334,7 @@ class DesignsApi
      * Updates the specified entity.
      *
      * @param  string $id Entity identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\DesignFontMetadata[] $metadata_fonts (optional)
      * @param  \Aurigma\AssetStorage\Model\DesignSurfaceMetadata[] $metadata_surfaces (optional)
@@ -7864,9 +8358,9 @@ class DesignsApi
      * @throws \InvalidArgumentException
      * @return array of \Aurigma\AssetStorage\Model\DesignDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto|\Aurigma\AssetStorage\Model\ProblemDetails, HTTP status code, HTTP response headers (array of strings)
      */
-    public function designsUpdateWithHttpInfo($id, $tenant_id = null, $metadata_fonts = null, $metadata_surfaces = null, $metadata_print_areas = null, $metadata_has_data_schema = null, $metadata_data_schema_id = null, $metadata_data_schema_name = null, $metadata_has_toggle_set = null, $metadata_toggle_set_id = null, $metadata_toggle_set_name = null, $metadata_has_palettes = null, $metadata_palettes = null, $has_problems = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['designsUpdate'][0])
+    public function designsUpdateWithHttpInfo($id, $strategy = null, $tenant_id = null, $metadata_fonts = null, $metadata_surfaces = null, $metadata_print_areas = null, $metadata_has_data_schema = null, $metadata_data_schema_id = null, $metadata_data_schema_name = null, $metadata_has_toggle_set = null, $metadata_toggle_set_id = null, $metadata_toggle_set_name = null, $metadata_has_palettes = null, $metadata_palettes = null, $has_problems = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['designsUpdate'][0])
     {
-        $request = $this->designsUpdateRequest($id, $tenant_id, $metadata_fonts, $metadata_surfaces, $metadata_print_areas, $metadata_has_data_schema, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_has_toggle_set, $metadata_toggle_set_id, $metadata_toggle_set_name, $metadata_has_palettes, $metadata_palettes, $has_problems, $file, $path, $name, $custom_fields, $contentType);
+        $request = $this->designsUpdateRequest($id, $strategy, $tenant_id, $metadata_fonts, $metadata_surfaces, $metadata_print_areas, $metadata_has_data_schema, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_has_toggle_set, $metadata_toggle_set_id, $metadata_toggle_set_name, $metadata_has_palettes, $metadata_palettes, $has_problems, $file, $path, $name, $custom_fields, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -8087,6 +8581,7 @@ class DesignsApi
      * Updates the specified entity.
      *
      * @param  string $id Entity identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\DesignFontMetadata[] $metadata_fonts (optional)
      * @param  \Aurigma\AssetStorage\Model\DesignSurfaceMetadata[] $metadata_surfaces (optional)
@@ -8109,9 +8604,9 @@ class DesignsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function designsUpdateAsync($id, $tenant_id = null, $metadata_fonts = null, $metadata_surfaces = null, $metadata_print_areas = null, $metadata_has_data_schema = null, $metadata_data_schema_id = null, $metadata_data_schema_name = null, $metadata_has_toggle_set = null, $metadata_toggle_set_id = null, $metadata_toggle_set_name = null, $metadata_has_palettes = null, $metadata_palettes = null, $has_problems = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['designsUpdate'][0])
+    public function designsUpdateAsync($id, $strategy = null, $tenant_id = null, $metadata_fonts = null, $metadata_surfaces = null, $metadata_print_areas = null, $metadata_has_data_schema = null, $metadata_data_schema_id = null, $metadata_data_schema_name = null, $metadata_has_toggle_set = null, $metadata_toggle_set_id = null, $metadata_toggle_set_name = null, $metadata_has_palettes = null, $metadata_palettes = null, $has_problems = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['designsUpdate'][0])
     {
-        return $this->designsUpdateAsyncWithHttpInfo($id, $tenant_id, $metadata_fonts, $metadata_surfaces, $metadata_print_areas, $metadata_has_data_schema, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_has_toggle_set, $metadata_toggle_set_id, $metadata_toggle_set_name, $metadata_has_palettes, $metadata_palettes, $has_problems, $file, $path, $name, $custom_fields, $contentType)
+        return $this->designsUpdateAsyncWithHttpInfo($id, $strategy, $tenant_id, $metadata_fonts, $metadata_surfaces, $metadata_print_areas, $metadata_has_data_schema, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_has_toggle_set, $metadata_toggle_set_id, $metadata_toggle_set_name, $metadata_has_palettes, $metadata_palettes, $has_problems, $file, $path, $name, $custom_fields, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -8125,6 +8620,7 @@ class DesignsApi
      * Updates the specified entity.
      *
      * @param  string $id Entity identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\DesignFontMetadata[] $metadata_fonts (optional)
      * @param  \Aurigma\AssetStorage\Model\DesignSurfaceMetadata[] $metadata_surfaces (optional)
@@ -8147,10 +8643,10 @@ class DesignsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function designsUpdateAsyncWithHttpInfo($id, $tenant_id = null, $metadata_fonts = null, $metadata_surfaces = null, $metadata_print_areas = null, $metadata_has_data_schema = null, $metadata_data_schema_id = null, $metadata_data_schema_name = null, $metadata_has_toggle_set = null, $metadata_toggle_set_id = null, $metadata_toggle_set_name = null, $metadata_has_palettes = null, $metadata_palettes = null, $has_problems = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['designsUpdate'][0])
+    public function designsUpdateAsyncWithHttpInfo($id, $strategy = null, $tenant_id = null, $metadata_fonts = null, $metadata_surfaces = null, $metadata_print_areas = null, $metadata_has_data_schema = null, $metadata_data_schema_id = null, $metadata_data_schema_name = null, $metadata_has_toggle_set = null, $metadata_toggle_set_id = null, $metadata_toggle_set_name = null, $metadata_has_palettes = null, $metadata_palettes = null, $has_problems = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['designsUpdate'][0])
     {
         $returnType = '\Aurigma\AssetStorage\Model\DesignDto';
-        $request = $this->designsUpdateRequest($id, $tenant_id, $metadata_fonts, $metadata_surfaces, $metadata_print_areas, $metadata_has_data_schema, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_has_toggle_set, $metadata_toggle_set_id, $metadata_toggle_set_name, $metadata_has_palettes, $metadata_palettes, $has_problems, $file, $path, $name, $custom_fields, $contentType);
+        $request = $this->designsUpdateRequest($id, $strategy, $tenant_id, $metadata_fonts, $metadata_surfaces, $metadata_print_areas, $metadata_has_data_schema, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_has_toggle_set, $metadata_toggle_set_id, $metadata_toggle_set_name, $metadata_has_palettes, $metadata_palettes, $has_problems, $file, $path, $name, $custom_fields, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -8192,6 +8688,7 @@ class DesignsApi
      * Create request for operation 'designsUpdate'
      *
      * @param  string $id Entity identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\DesignFontMetadata[] $metadata_fonts (optional)
      * @param  \Aurigma\AssetStorage\Model\DesignSurfaceMetadata[] $metadata_surfaces (optional)
@@ -8214,7 +8711,7 @@ class DesignsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function designsUpdateRequest($id, $tenant_id = null, $metadata_fonts = null, $metadata_surfaces = null, $metadata_print_areas = null, $metadata_has_data_schema = null, $metadata_data_schema_id = null, $metadata_data_schema_name = null, $metadata_has_toggle_set = null, $metadata_toggle_set_id = null, $metadata_toggle_set_name = null, $metadata_has_palettes = null, $metadata_palettes = null, $has_problems = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['designsUpdate'][0])
+    public function designsUpdateRequest($id, $strategy = null, $tenant_id = null, $metadata_fonts = null, $metadata_surfaces = null, $metadata_print_areas = null, $metadata_has_data_schema = null, $metadata_data_schema_id = null, $metadata_data_schema_name = null, $metadata_has_toggle_set = null, $metadata_toggle_set_id = null, $metadata_toggle_set_name = null, $metadata_has_palettes = null, $metadata_palettes = null, $has_problems = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['designsUpdate'][0])
     {
 
         // verify the required parameter 'id' is set
@@ -8223,6 +8720,7 @@ class DesignsApi
                 'Missing the required parameter $id when calling designsUpdate'
             );
         }
+
 
 
 
@@ -8252,6 +8750,15 @@ class DesignsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $strategy,
+            'strategy', // param base name
+            'ConflictResolvingStrategy', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $tenant_id,
@@ -8426,6 +8933,7 @@ class DesignsApi
      * Updates the specified folder.
      *
      * @param  string $id Folder identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\UpdateFolderDto $update_folder_dto Operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['designsUpdateFolder'] to see the possible values for this operation
@@ -8434,9 +8942,9 @@ class DesignsApi
      * @throws \InvalidArgumentException
      * @return \Aurigma\AssetStorage\Model\FolderDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto
      */
-    public function designsUpdateFolder($id, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['designsUpdateFolder'][0])
+    public function designsUpdateFolder($id, $strategy = null, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['designsUpdateFolder'][0])
     {
-        list($response) = $this->designsUpdateFolderWithHttpInfo($id, $tenant_id, $update_folder_dto, $contentType);
+        list($response) = $this->designsUpdateFolderWithHttpInfo($id, $strategy, $tenant_id, $update_folder_dto, $contentType);
         return $response;
     }
 
@@ -8446,6 +8954,7 @@ class DesignsApi
      * Updates the specified folder.
      *
      * @param  string $id Folder identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\UpdateFolderDto $update_folder_dto Operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['designsUpdateFolder'] to see the possible values for this operation
@@ -8454,9 +8963,9 @@ class DesignsApi
      * @throws \InvalidArgumentException
      * @return array of \Aurigma\AssetStorage\Model\FolderDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto, HTTP status code, HTTP response headers (array of strings)
      */
-    public function designsUpdateFolderWithHttpInfo($id, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['designsUpdateFolder'][0])
+    public function designsUpdateFolderWithHttpInfo($id, $strategy = null, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['designsUpdateFolder'][0])
     {
-        $request = $this->designsUpdateFolderRequest($id, $tenant_id, $update_folder_dto, $contentType);
+        $request = $this->designsUpdateFolderRequest($id, $strategy, $tenant_id, $update_folder_dto, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -8642,6 +9151,7 @@ class DesignsApi
      * Updates the specified folder.
      *
      * @param  string $id Folder identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\UpdateFolderDto $update_folder_dto Operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['designsUpdateFolder'] to see the possible values for this operation
@@ -8649,9 +9159,9 @@ class DesignsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function designsUpdateFolderAsync($id, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['designsUpdateFolder'][0])
+    public function designsUpdateFolderAsync($id, $strategy = null, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['designsUpdateFolder'][0])
     {
-        return $this->designsUpdateFolderAsyncWithHttpInfo($id, $tenant_id, $update_folder_dto, $contentType)
+        return $this->designsUpdateFolderAsyncWithHttpInfo($id, $strategy, $tenant_id, $update_folder_dto, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -8665,6 +9175,7 @@ class DesignsApi
      * Updates the specified folder.
      *
      * @param  string $id Folder identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\UpdateFolderDto $update_folder_dto Operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['designsUpdateFolder'] to see the possible values for this operation
@@ -8672,10 +9183,10 @@ class DesignsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function designsUpdateFolderAsyncWithHttpInfo($id, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['designsUpdateFolder'][0])
+    public function designsUpdateFolderAsyncWithHttpInfo($id, $strategy = null, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['designsUpdateFolder'][0])
     {
         $returnType = '\Aurigma\AssetStorage\Model\FolderDto';
-        $request = $this->designsUpdateFolderRequest($id, $tenant_id, $update_folder_dto, $contentType);
+        $request = $this->designsUpdateFolderRequest($id, $strategy, $tenant_id, $update_folder_dto, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -8717,6 +9228,7 @@ class DesignsApi
      * Create request for operation 'designsUpdateFolder'
      *
      * @param  string $id Folder identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\UpdateFolderDto $update_folder_dto Operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['designsUpdateFolder'] to see the possible values for this operation
@@ -8724,7 +9236,7 @@ class DesignsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function designsUpdateFolderRequest($id, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['designsUpdateFolder'][0])
+    public function designsUpdateFolderRequest($id, $strategy = null, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['designsUpdateFolder'][0])
     {
 
         // verify the required parameter 'id' is set
@@ -8737,6 +9249,7 @@ class DesignsApi
 
 
 
+
         $resourcePath = '/api/storage/v1/designs/folders/{id}';
         $formParams = [];
         $queryParams = [];
@@ -8744,6 +9257,15 @@ class DesignsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $strategy,
+            'strategy', // param base name
+            'ConflictResolvingStrategy', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $tenant_id,

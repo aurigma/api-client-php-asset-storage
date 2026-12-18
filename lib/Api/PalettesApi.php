@@ -92,6 +92,9 @@ class PalettesApi
         'palettesCopy' => [
             'application/json',
         ],
+        'palettesCopyFolder' => [
+            'application/json',
+        ],
         'palettesCreate' => [
             'multipart/form-data',
         ],
@@ -2547,6 +2550,465 @@ class PalettesApi
     }
 
     /**
+     * Operation palettesCopyFolder
+     *
+     * Copies the specified folder.
+     *
+     * @param  string $id Folder identifier. (required)
+     * @param  string $path Desired path. (optional)
+     * @param  string $name Desired name. (optional)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
+     * @param  int $tenant_id Tenant ID. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['palettesCopyFolder'] to see the possible values for this operation
+     *
+     * @throws \Aurigma\AssetStorage\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \Aurigma\AssetStorage\Model\FolderDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto
+     */
+    public function palettesCopyFolder($id, $path = null, $name = null, $strategy = null, $tenant_id = null, string $contentType = self::contentTypes['palettesCopyFolder'][0])
+    {
+        list($response) = $this->palettesCopyFolderWithHttpInfo($id, $path, $name, $strategy, $tenant_id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation palettesCopyFolderWithHttpInfo
+     *
+     * Copies the specified folder.
+     *
+     * @param  string $id Folder identifier. (required)
+     * @param  string $path Desired path. (optional)
+     * @param  string $name Desired name. (optional)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
+     * @param  int $tenant_id Tenant ID. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['palettesCopyFolder'] to see the possible values for this operation
+     *
+     * @throws \Aurigma\AssetStorage\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \Aurigma\AssetStorage\Model\FolderDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function palettesCopyFolderWithHttpInfo($id, $path = null, $name = null, $strategy = null, $tenant_id = null, string $contentType = self::contentTypes['palettesCopyFolder'][0])
+    {
+        $request = $this->palettesCopyFolderRequest($id, $path, $name, $strategy, $tenant_id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 201:
+                    if ('\Aurigma\AssetStorage\Model\FolderDto' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Aurigma\AssetStorage\Model\FolderDto' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Aurigma\AssetStorage\Model\FolderDto', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 404:
+                    if ('\Aurigma\AssetStorage\Model\ProblemDetails' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Aurigma\AssetStorage\Model\ProblemDetails' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Aurigma\AssetStorage\Model\ProblemDetails', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 409:
+                    if ('\Aurigma\AssetStorage\Model\ConflictDto' === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\Aurigma\AssetStorage\Model\ConflictDto' !== 'string') {
+                            try {
+                                $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                            } catch (\JsonException $exception) {
+                                throw new ApiException(
+                                    sprintf(
+                                        'Error JSON decoding server response (%s)',
+                                        $request->getUri()
+                                    ),
+                                    $statusCode,
+                                    $response->getHeaders(),
+                                    $content
+                                );
+                            }
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\Aurigma\AssetStorage\Model\ConflictDto', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\Aurigma\AssetStorage\Model\FolderDto';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    try {
+                        $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\JsonException $exception) {
+                        throw new ApiException(
+                            sprintf(
+                                'Error JSON decoding server response (%s)',
+                                $request->getUri()
+                            ),
+                            $statusCode,
+                            $response->getHeaders(),
+                            $content
+                        );
+                    }
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 201:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Aurigma\AssetStorage\Model\FolderDto',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Aurigma\AssetStorage\Model\ProblemDetails',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Aurigma\AssetStorage\Model\ConflictDto',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation palettesCopyFolderAsync
+     *
+     * Copies the specified folder.
+     *
+     * @param  string $id Folder identifier. (required)
+     * @param  string $path Desired path. (optional)
+     * @param  string $name Desired name. (optional)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
+     * @param  int $tenant_id Tenant ID. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['palettesCopyFolder'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function palettesCopyFolderAsync($id, $path = null, $name = null, $strategy = null, $tenant_id = null, string $contentType = self::contentTypes['palettesCopyFolder'][0])
+    {
+        return $this->palettesCopyFolderAsyncWithHttpInfo($id, $path, $name, $strategy, $tenant_id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation palettesCopyFolderAsyncWithHttpInfo
+     *
+     * Copies the specified folder.
+     *
+     * @param  string $id Folder identifier. (required)
+     * @param  string $path Desired path. (optional)
+     * @param  string $name Desired name. (optional)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
+     * @param  int $tenant_id Tenant ID. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['palettesCopyFolder'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function palettesCopyFolderAsyncWithHttpInfo($id, $path = null, $name = null, $strategy = null, $tenant_id = null, string $contentType = self::contentTypes['palettesCopyFolder'][0])
+    {
+        $returnType = '\Aurigma\AssetStorage\Model\FolderDto';
+        $request = $this->palettesCopyFolderRequest($id, $path, $name, $strategy, $tenant_id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'palettesCopyFolder'
+     *
+     * @param  string $id Folder identifier. (required)
+     * @param  string $path Desired path. (optional)
+     * @param  string $name Desired name. (optional)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
+     * @param  int $tenant_id Tenant ID. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['palettesCopyFolder'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function palettesCopyFolderRequest($id, $path = null, $name = null, $strategy = null, $tenant_id = null, string $contentType = self::contentTypes['palettesCopyFolder'][0])
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling palettesCopyFolder'
+            );
+        }
+
+
+
+
+
+
+        $resourcePath = '/api/storage/v1/palettes/folders/{id}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $path,
+            'path', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $name,
+            'name', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $strategy,
+            'strategy', // param base name
+            'ConflictResolvingStrategy', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $tenant_id,
+            'tenantId', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('X-API-Key');
+        if ($apiKey !== null) {
+            $headers['X-API-Key'] = $apiKey;
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation palettesCreate
      *
      * Creates a new entity.
@@ -2554,6 +3016,7 @@ class PalettesApi
      * @param  \SplFileObject $file File content. (required)
      * @param  string $path Parent folder full path. (required)
      * @param  string $name Entity name. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $metadata_u_id metadata_u_id (optional)
      * @param  array<string,mixed> $custom_fields Entity custom attributes. (optional)
@@ -2563,9 +3026,9 @@ class PalettesApi
      * @throws \InvalidArgumentException
      * @return \Aurigma\AssetStorage\Model\PaletteDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto|\Aurigma\AssetStorage\Model\ProblemDetails
      */
-    public function palettesCreate($file, $path, $name, $tenant_id = null, $metadata_u_id = null, $custom_fields = null, string $contentType = self::contentTypes['palettesCreate'][0])
+    public function palettesCreate($file, $path, $name, $strategy = null, $tenant_id = null, $metadata_u_id = null, $custom_fields = null, string $contentType = self::contentTypes['palettesCreate'][0])
     {
-        list($response) = $this->palettesCreateWithHttpInfo($file, $path, $name, $tenant_id, $metadata_u_id, $custom_fields, $contentType);
+        list($response) = $this->palettesCreateWithHttpInfo($file, $path, $name, $strategy, $tenant_id, $metadata_u_id, $custom_fields, $contentType);
         return $response;
     }
 
@@ -2577,6 +3040,7 @@ class PalettesApi
      * @param  \SplFileObject $file File content. (required)
      * @param  string $path Parent folder full path. (required)
      * @param  string $name Entity name. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $metadata_u_id (optional)
      * @param  array<string,mixed> $custom_fields Entity custom attributes. (optional)
@@ -2586,9 +3050,9 @@ class PalettesApi
      * @throws \InvalidArgumentException
      * @return array of \Aurigma\AssetStorage\Model\PaletteDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto|\Aurigma\AssetStorage\Model\ProblemDetails, HTTP status code, HTTP response headers (array of strings)
      */
-    public function palettesCreateWithHttpInfo($file, $path, $name, $tenant_id = null, $metadata_u_id = null, $custom_fields = null, string $contentType = self::contentTypes['palettesCreate'][0])
+    public function palettesCreateWithHttpInfo($file, $path, $name, $strategy = null, $tenant_id = null, $metadata_u_id = null, $custom_fields = null, string $contentType = self::contentTypes['palettesCreate'][0])
     {
-        $request = $this->palettesCreateRequest($file, $path, $name, $tenant_id, $metadata_u_id, $custom_fields, $contentType);
+        $request = $this->palettesCreateRequest($file, $path, $name, $strategy, $tenant_id, $metadata_u_id, $custom_fields, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2811,6 +3275,7 @@ class PalettesApi
      * @param  \SplFileObject $file File content. (required)
      * @param  string $path Parent folder full path. (required)
      * @param  string $name Entity name. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $metadata_u_id (optional)
      * @param  array<string,mixed> $custom_fields Entity custom attributes. (optional)
@@ -2819,9 +3284,9 @@ class PalettesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function palettesCreateAsync($file, $path, $name, $tenant_id = null, $metadata_u_id = null, $custom_fields = null, string $contentType = self::contentTypes['palettesCreate'][0])
+    public function palettesCreateAsync($file, $path, $name, $strategy = null, $tenant_id = null, $metadata_u_id = null, $custom_fields = null, string $contentType = self::contentTypes['palettesCreate'][0])
     {
-        return $this->palettesCreateAsyncWithHttpInfo($file, $path, $name, $tenant_id, $metadata_u_id, $custom_fields, $contentType)
+        return $this->palettesCreateAsyncWithHttpInfo($file, $path, $name, $strategy, $tenant_id, $metadata_u_id, $custom_fields, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2837,6 +3302,7 @@ class PalettesApi
      * @param  \SplFileObject $file File content. (required)
      * @param  string $path Parent folder full path. (required)
      * @param  string $name Entity name. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $metadata_u_id (optional)
      * @param  array<string,mixed> $custom_fields Entity custom attributes. (optional)
@@ -2845,10 +3311,10 @@ class PalettesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function palettesCreateAsyncWithHttpInfo($file, $path, $name, $tenant_id = null, $metadata_u_id = null, $custom_fields = null, string $contentType = self::contentTypes['palettesCreate'][0])
+    public function palettesCreateAsyncWithHttpInfo($file, $path, $name, $strategy = null, $tenant_id = null, $metadata_u_id = null, $custom_fields = null, string $contentType = self::contentTypes['palettesCreate'][0])
     {
         $returnType = '\Aurigma\AssetStorage\Model\PaletteDto';
-        $request = $this->palettesCreateRequest($file, $path, $name, $tenant_id, $metadata_u_id, $custom_fields, $contentType);
+        $request = $this->palettesCreateRequest($file, $path, $name, $strategy, $tenant_id, $metadata_u_id, $custom_fields, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2892,6 +3358,7 @@ class PalettesApi
      * @param  \SplFileObject $file File content. (required)
      * @param  string $path Parent folder full path. (required)
      * @param  string $name Entity name. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $metadata_u_id (optional)
      * @param  array<string,mixed> $custom_fields Entity custom attributes. (optional)
@@ -2900,7 +3367,7 @@ class PalettesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function palettesCreateRequest($file, $path, $name, $tenant_id = null, $metadata_u_id = null, $custom_fields = null, string $contentType = self::contentTypes['palettesCreate'][0])
+    public function palettesCreateRequest($file, $path, $name, $strategy = null, $tenant_id = null, $metadata_u_id = null, $custom_fields = null, string $contentType = self::contentTypes['palettesCreate'][0])
     {
 
         // verify the required parameter 'file' is set
@@ -2931,6 +3398,7 @@ class PalettesApi
 
 
 
+
         $resourcePath = '/api/storage/v1/palettes';
         $formParams = [];
         $queryParams = [];
@@ -2938,6 +3406,15 @@ class PalettesApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $strategy,
+            'strategy', // param base name
+            'ConflictResolvingStrategy', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $tenant_id,
@@ -3059,6 +3536,7 @@ class PalettesApi
      *
      * Creates a new folder.
      *
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\CreateFolderDto $create_folder_dto Create operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['palettesCreateFolder'] to see the possible values for this operation
@@ -3067,9 +3545,9 @@ class PalettesApi
      * @throws \InvalidArgumentException
      * @return \Aurigma\AssetStorage\Model\FolderDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto
      */
-    public function palettesCreateFolder($tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['palettesCreateFolder'][0])
+    public function palettesCreateFolder($strategy = null, $tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['palettesCreateFolder'][0])
     {
-        list($response) = $this->palettesCreateFolderWithHttpInfo($tenant_id, $create_folder_dto, $contentType);
+        list($response) = $this->palettesCreateFolderWithHttpInfo($strategy, $tenant_id, $create_folder_dto, $contentType);
         return $response;
     }
 
@@ -3078,6 +3556,7 @@ class PalettesApi
      *
      * Creates a new folder.
      *
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\CreateFolderDto $create_folder_dto Create operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['palettesCreateFolder'] to see the possible values for this operation
@@ -3086,9 +3565,9 @@ class PalettesApi
      * @throws \InvalidArgumentException
      * @return array of \Aurigma\AssetStorage\Model\FolderDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto, HTTP status code, HTTP response headers (array of strings)
      */
-    public function palettesCreateFolderWithHttpInfo($tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['palettesCreateFolder'][0])
+    public function palettesCreateFolderWithHttpInfo($strategy = null, $tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['palettesCreateFolder'][0])
     {
-        $request = $this->palettesCreateFolderRequest($tenant_id, $create_folder_dto, $contentType);
+        $request = $this->palettesCreateFolderRequest($strategy, $tenant_id, $create_folder_dto, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3273,6 +3752,7 @@ class PalettesApi
      *
      * Creates a new folder.
      *
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\CreateFolderDto $create_folder_dto Create operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['palettesCreateFolder'] to see the possible values for this operation
@@ -3280,9 +3760,9 @@ class PalettesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function palettesCreateFolderAsync($tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['palettesCreateFolder'][0])
+    public function palettesCreateFolderAsync($strategy = null, $tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['palettesCreateFolder'][0])
     {
-        return $this->palettesCreateFolderAsyncWithHttpInfo($tenant_id, $create_folder_dto, $contentType)
+        return $this->palettesCreateFolderAsyncWithHttpInfo($strategy, $tenant_id, $create_folder_dto, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3295,6 +3775,7 @@ class PalettesApi
      *
      * Creates a new folder.
      *
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\CreateFolderDto $create_folder_dto Create operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['palettesCreateFolder'] to see the possible values for this operation
@@ -3302,10 +3783,10 @@ class PalettesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function palettesCreateFolderAsyncWithHttpInfo($tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['palettesCreateFolder'][0])
+    public function palettesCreateFolderAsyncWithHttpInfo($strategy = null, $tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['palettesCreateFolder'][0])
     {
         $returnType = '\Aurigma\AssetStorage\Model\FolderDto';
-        $request = $this->palettesCreateFolderRequest($tenant_id, $create_folder_dto, $contentType);
+        $request = $this->palettesCreateFolderRequest($strategy, $tenant_id, $create_folder_dto, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3346,6 +3827,7 @@ class PalettesApi
     /**
      * Create request for operation 'palettesCreateFolder'
      *
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\CreateFolderDto $create_folder_dto Create operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['palettesCreateFolder'] to see the possible values for this operation
@@ -3353,8 +3835,9 @@ class PalettesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function palettesCreateFolderRequest($tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['palettesCreateFolder'][0])
+    public function palettesCreateFolderRequest($strategy = null, $tenant_id = null, $create_folder_dto = null, string $contentType = self::contentTypes['palettesCreateFolder'][0])
     {
+
 
 
 
@@ -3366,6 +3849,15 @@ class PalettesApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $strategy,
+            'strategy', // param base name
+            'ConflictResolvingStrategy', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $tenant_id,
@@ -7626,6 +8118,7 @@ class PalettesApi
      * Updates the specified entity.
      *
      * @param  string $id Entity identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $metadata_u_id metadata_u_id (optional)
      * @param  \SplFileObject $file File content. (optional)
@@ -7638,9 +8131,9 @@ class PalettesApi
      * @throws \InvalidArgumentException
      * @return \Aurigma\AssetStorage\Model\PaletteDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto|\Aurigma\AssetStorage\Model\ProblemDetails
      */
-    public function palettesUpdate($id, $tenant_id = null, $metadata_u_id = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['palettesUpdate'][0])
+    public function palettesUpdate($id, $strategy = null, $tenant_id = null, $metadata_u_id = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['palettesUpdate'][0])
     {
-        list($response) = $this->palettesUpdateWithHttpInfo($id, $tenant_id, $metadata_u_id, $file, $path, $name, $custom_fields, $contentType);
+        list($response) = $this->palettesUpdateWithHttpInfo($id, $strategy, $tenant_id, $metadata_u_id, $file, $path, $name, $custom_fields, $contentType);
         return $response;
     }
 
@@ -7650,6 +8143,7 @@ class PalettesApi
      * Updates the specified entity.
      *
      * @param  string $id Entity identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $metadata_u_id (optional)
      * @param  \SplFileObject $file File content. (optional)
@@ -7662,9 +8156,9 @@ class PalettesApi
      * @throws \InvalidArgumentException
      * @return array of \Aurigma\AssetStorage\Model\PaletteDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto|\Aurigma\AssetStorage\Model\ProblemDetails, HTTP status code, HTTP response headers (array of strings)
      */
-    public function palettesUpdateWithHttpInfo($id, $tenant_id = null, $metadata_u_id = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['palettesUpdate'][0])
+    public function palettesUpdateWithHttpInfo($id, $strategy = null, $tenant_id = null, $metadata_u_id = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['palettesUpdate'][0])
     {
-        $request = $this->palettesUpdateRequest($id, $tenant_id, $metadata_u_id, $file, $path, $name, $custom_fields, $contentType);
+        $request = $this->palettesUpdateRequest($id, $strategy, $tenant_id, $metadata_u_id, $file, $path, $name, $custom_fields, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7885,6 +8379,7 @@ class PalettesApi
      * Updates the specified entity.
      *
      * @param  string $id Entity identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $metadata_u_id (optional)
      * @param  \SplFileObject $file File content. (optional)
@@ -7896,9 +8391,9 @@ class PalettesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function palettesUpdateAsync($id, $tenant_id = null, $metadata_u_id = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['palettesUpdate'][0])
+    public function palettesUpdateAsync($id, $strategy = null, $tenant_id = null, $metadata_u_id = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['palettesUpdate'][0])
     {
-        return $this->palettesUpdateAsyncWithHttpInfo($id, $tenant_id, $metadata_u_id, $file, $path, $name, $custom_fields, $contentType)
+        return $this->palettesUpdateAsyncWithHttpInfo($id, $strategy, $tenant_id, $metadata_u_id, $file, $path, $name, $custom_fields, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -7912,6 +8407,7 @@ class PalettesApi
      * Updates the specified entity.
      *
      * @param  string $id Entity identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $metadata_u_id (optional)
      * @param  \SplFileObject $file File content. (optional)
@@ -7923,10 +8419,10 @@ class PalettesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function palettesUpdateAsyncWithHttpInfo($id, $tenant_id = null, $metadata_u_id = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['palettesUpdate'][0])
+    public function palettesUpdateAsyncWithHttpInfo($id, $strategy = null, $tenant_id = null, $metadata_u_id = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['palettesUpdate'][0])
     {
         $returnType = '\Aurigma\AssetStorage\Model\PaletteDto';
-        $request = $this->palettesUpdateRequest($id, $tenant_id, $metadata_u_id, $file, $path, $name, $custom_fields, $contentType);
+        $request = $this->palettesUpdateRequest($id, $strategy, $tenant_id, $metadata_u_id, $file, $path, $name, $custom_fields, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -7968,6 +8464,7 @@ class PalettesApi
      * Create request for operation 'palettesUpdate'
      *
      * @param  string $id Entity identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $metadata_u_id (optional)
      * @param  \SplFileObject $file File content. (optional)
@@ -7979,7 +8476,7 @@ class PalettesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function palettesUpdateRequest($id, $tenant_id = null, $metadata_u_id = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['palettesUpdate'][0])
+    public function palettesUpdateRequest($id, $strategy = null, $tenant_id = null, $metadata_u_id = null, $file = null, $path = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['palettesUpdate'][0])
     {
 
         // verify the required parameter 'id' is set
@@ -7988,6 +8485,7 @@ class PalettesApi
                 'Missing the required parameter $id when calling palettesUpdate'
             );
         }
+
 
 
 
@@ -8006,6 +8504,15 @@ class PalettesApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $strategy,
+            'strategy', // param base name
+            'ConflictResolvingStrategy', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $tenant_id,
@@ -8136,6 +8643,7 @@ class PalettesApi
      * Updates the specified folder.
      *
      * @param  string $id Folder identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\UpdateFolderDto $update_folder_dto Operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['palettesUpdateFolder'] to see the possible values for this operation
@@ -8144,9 +8652,9 @@ class PalettesApi
      * @throws \InvalidArgumentException
      * @return \Aurigma\AssetStorage\Model\FolderDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto
      */
-    public function palettesUpdateFolder($id, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['palettesUpdateFolder'][0])
+    public function palettesUpdateFolder($id, $strategy = null, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['palettesUpdateFolder'][0])
     {
-        list($response) = $this->palettesUpdateFolderWithHttpInfo($id, $tenant_id, $update_folder_dto, $contentType);
+        list($response) = $this->palettesUpdateFolderWithHttpInfo($id, $strategy, $tenant_id, $update_folder_dto, $contentType);
         return $response;
     }
 
@@ -8156,6 +8664,7 @@ class PalettesApi
      * Updates the specified folder.
      *
      * @param  string $id Folder identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\UpdateFolderDto $update_folder_dto Operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['palettesUpdateFolder'] to see the possible values for this operation
@@ -8164,9 +8673,9 @@ class PalettesApi
      * @throws \InvalidArgumentException
      * @return array of \Aurigma\AssetStorage\Model\FolderDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto, HTTP status code, HTTP response headers (array of strings)
      */
-    public function palettesUpdateFolderWithHttpInfo($id, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['palettesUpdateFolder'][0])
+    public function palettesUpdateFolderWithHttpInfo($id, $strategy = null, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['palettesUpdateFolder'][0])
     {
-        $request = $this->palettesUpdateFolderRequest($id, $tenant_id, $update_folder_dto, $contentType);
+        $request = $this->palettesUpdateFolderRequest($id, $strategy, $tenant_id, $update_folder_dto, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -8352,6 +8861,7 @@ class PalettesApi
      * Updates the specified folder.
      *
      * @param  string $id Folder identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\UpdateFolderDto $update_folder_dto Operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['palettesUpdateFolder'] to see the possible values for this operation
@@ -8359,9 +8869,9 @@ class PalettesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function palettesUpdateFolderAsync($id, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['palettesUpdateFolder'][0])
+    public function palettesUpdateFolderAsync($id, $strategy = null, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['palettesUpdateFolder'][0])
     {
-        return $this->palettesUpdateFolderAsyncWithHttpInfo($id, $tenant_id, $update_folder_dto, $contentType)
+        return $this->palettesUpdateFolderAsyncWithHttpInfo($id, $strategy, $tenant_id, $update_folder_dto, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -8375,6 +8885,7 @@ class PalettesApi
      * Updates the specified folder.
      *
      * @param  string $id Folder identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\UpdateFolderDto $update_folder_dto Operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['palettesUpdateFolder'] to see the possible values for this operation
@@ -8382,10 +8893,10 @@ class PalettesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function palettesUpdateFolderAsyncWithHttpInfo($id, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['palettesUpdateFolder'][0])
+    public function palettesUpdateFolderAsyncWithHttpInfo($id, $strategy = null, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['palettesUpdateFolder'][0])
     {
         $returnType = '\Aurigma\AssetStorage\Model\FolderDto';
-        $request = $this->palettesUpdateFolderRequest($id, $tenant_id, $update_folder_dto, $contentType);
+        $request = $this->palettesUpdateFolderRequest($id, $strategy, $tenant_id, $update_folder_dto, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -8427,6 +8938,7 @@ class PalettesApi
      * Create request for operation 'palettesUpdateFolder'
      *
      * @param  string $id Folder identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  \Aurigma\AssetStorage\Model\UpdateFolderDto $update_folder_dto Operation parameters. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['palettesUpdateFolder'] to see the possible values for this operation
@@ -8434,7 +8946,7 @@ class PalettesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function palettesUpdateFolderRequest($id, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['palettesUpdateFolder'][0])
+    public function palettesUpdateFolderRequest($id, $strategy = null, $tenant_id = null, $update_folder_dto = null, string $contentType = self::contentTypes['palettesUpdateFolder'][0])
     {
 
         // verify the required parameter 'id' is set
@@ -8447,6 +8959,7 @@ class PalettesApi
 
 
 
+
         $resourcePath = '/api/storage/v1/palettes/folders/{id}';
         $formParams = [];
         $queryParams = [];
@@ -8454,6 +8967,15 @@ class PalettesApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $strategy,
+            'strategy', // param base name
+            'ConflictResolvingStrategy', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $tenant_id,

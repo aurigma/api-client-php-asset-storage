@@ -11,6 +11,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**palettesBatchUpdateCustomFieldsDiscrete()**](PalettesApi.md#palettesBatchUpdateCustomFieldsDiscrete) | **POST** /api/storage/v1/palettes/batch-update-custom-fields/discrete | Updates custom fields and their values for the specified entities. |
 | [**palettesBatchUpdateParentFolder()**](PalettesApi.md#palettesBatchUpdateParentFolder) | **POST** /api/storage/v1/palettes/batch-update-parent-folder | Updates parent folder for the specified entities and folders. |
 | [**palettesCopy()**](PalettesApi.md#palettesCopy) | **POST** /api/storage/v1/palettes/{id} | Copies the specified entity. |
+| [**palettesCopyFolder()**](PalettesApi.md#palettesCopyFolder) | **POST** /api/storage/v1/palettes/folders/{id} | Copies the specified folder. |
 | [**palettesCreate()**](PalettesApi.md#palettesCreate) | **POST** /api/storage/v1/palettes | Creates a new entity. |
 | [**palettesCreateFolder()**](PalettesApi.md#palettesCreateFolder) | **POST** /api/storage/v1/palettes/folders | Creates a new folder. |
 | [**palettesDelete()**](PalettesApi.md#palettesDelete) | **DELETE** /api/storage/v1/palettes/{id} | Deletes the specified entity. |
@@ -577,10 +578,92 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `palettesCopyFolder()`
+
+```php
+palettesCopyFolder($id, $path, $name, $strategy, $tenant_id): \Aurigma\AssetStorage\Model\FolderDto
+```
+
+Copies the specified folder.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: ApiKey
+$config = Aurigma\AssetStorage\Configuration::getDefaultConfiguration()->setApiKey('X-API-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = Aurigma\AssetStorage\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-API-Key', 'Bearer');
+
+// Configure OAuth2 access token for authorization: OAuth2ClientCredentials
+$config = Aurigma\AssetStorage\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+// Configure OAuth2 access token for authorization: OAuth2Code
+$config = Aurigma\AssetStorage\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+// Configure OAuth2 access token for authorization: OAuth2Implicit
+$config = Aurigma\AssetStorage\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+// Configure API key authorization: Bearer
+$config = Aurigma\AssetStorage\Configuration::getDefaultConfiguration()->setApiKey('Authorization', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = Aurigma\AssetStorage\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Authorization', 'Bearer');
+
+
+$apiInstance = new Aurigma\AssetStorage\Api\PalettesApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string | Folder identifier.
+$path = 'path_example'; // string | Desired path.
+$name = 'name_example'; // string | Desired name.
+$strategy = new \Aurigma\AssetStorage\Model\\Aurigma\AssetStorage\Model\ConflictResolvingStrategy(); // \Aurigma\AssetStorage\Model\ConflictResolvingStrategy | Conflict resolving strategy.
+$tenant_id = 56; // int | Tenant ID.
+
+try {
+    $result = $apiInstance->palettesCopyFolder($id, $path, $name, $strategy, $tenant_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling PalettesApi->palettesCopyFolder: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **string**| Folder identifier. | |
+| **path** | **string**| Desired path. | [optional] |
+| **name** | **string**| Desired name. | [optional] |
+| **strategy** | [**\Aurigma\AssetStorage\Model\ConflictResolvingStrategy**](../Model/.md)| Conflict resolving strategy. | [optional] |
+| **tenant_id** | **int**| Tenant ID. | [optional] |
+
+### Return type
+
+[**\Aurigma\AssetStorage\Model\FolderDto**](../Model/FolderDto.md)
+
+### Authorization
+
+[ApiKey](../../README.md#ApiKey), [OAuth2ClientCredentials](../../README.md#OAuth2ClientCredentials), [OAuth2Code](../../README.md#OAuth2Code), [OAuth2Implicit](../../README.md#OAuth2Implicit), [Bearer](../../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `palettesCreate()`
 
 ```php
-palettesCreate($file, $path, $name, $tenant_id, $metadata_u_id, $custom_fields): \Aurigma\AssetStorage\Model\PaletteDto
+palettesCreate($file, $path, $name, $strategy, $tenant_id, $metadata_u_id, $custom_fields): \Aurigma\AssetStorage\Model\PaletteDto
 ```
 
 Creates a new entity.
@@ -621,12 +704,13 @@ $apiInstance = new Aurigma\AssetStorage\Api\PalettesApi(
 $file = "/path/to/file.txt"; // \SplFileObject | File content.
 $path = 'path_example'; // string | Parent folder full path.
 $name = 'name_example'; // string | Entity name.
+$strategy = new \Aurigma\AssetStorage\Model\\Aurigma\AssetStorage\Model\ConflictResolvingStrategy(); // \Aurigma\AssetStorage\Model\ConflictResolvingStrategy | Conflict resolving strategy.
 $tenant_id = 56; // int | Tenant ID.
 $metadata_u_id = 'metadata_u_id_example'; // string
 $custom_fields = NULL; // array<string,mixed> | Entity custom attributes.
 
 try {
-    $result = $apiInstance->palettesCreate($file, $path, $name, $tenant_id, $metadata_u_id, $custom_fields);
+    $result = $apiInstance->palettesCreate($file, $path, $name, $strategy, $tenant_id, $metadata_u_id, $custom_fields);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PalettesApi->palettesCreate: ', $e->getMessage(), PHP_EOL;
@@ -640,6 +724,7 @@ try {
 | **file** | **\SplFileObject****\SplFileObject**| File content. | |
 | **path** | **string**| Parent folder full path. | |
 | **name** | **string**| Entity name. | |
+| **strategy** | [**\Aurigma\AssetStorage\Model\ConflictResolvingStrategy**](../Model/.md)| Conflict resolving strategy. | [optional] |
 | **tenant_id** | **int**| Tenant ID. | [optional] |
 | **metadata_u_id** | **string**|  | [optional] |
 | **custom_fields** | [**array<string,mixed>**](../Model/array.md)| Entity custom attributes. | [optional] |
@@ -664,7 +749,7 @@ try {
 ## `palettesCreateFolder()`
 
 ```php
-palettesCreateFolder($tenant_id, $create_folder_dto): \Aurigma\AssetStorage\Model\FolderDto
+palettesCreateFolder($strategy, $tenant_id, $create_folder_dto): \Aurigma\AssetStorage\Model\FolderDto
 ```
 
 Creates a new folder.
@@ -702,11 +787,12 @@ $apiInstance = new Aurigma\AssetStorage\Api\PalettesApi(
     new GuzzleHttp\Client(),
     $config
 );
+$strategy = new \Aurigma\AssetStorage\Model\\Aurigma\AssetStorage\Model\ConflictResolvingStrategy(); // \Aurigma\AssetStorage\Model\ConflictResolvingStrategy | Conflict resolving strategy.
 $tenant_id = 56; // int | Tenant ID.
 $create_folder_dto = new \Aurigma\AssetStorage\Model\CreateFolderDto(); // \Aurigma\AssetStorage\Model\CreateFolderDto | Create operation parameters.
 
 try {
-    $result = $apiInstance->palettesCreateFolder($tenant_id, $create_folder_dto);
+    $result = $apiInstance->palettesCreateFolder($strategy, $tenant_id, $create_folder_dto);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PalettesApi->palettesCreateFolder: ', $e->getMessage(), PHP_EOL;
@@ -717,6 +803,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
+| **strategy** | [**\Aurigma\AssetStorage\Model\ConflictResolvingStrategy**](../Model/.md)| Conflict resolving strategy. | [optional] |
 | **tenant_id** | **int**| Tenant ID. | [optional] |
 | **create_folder_dto** | [**\Aurigma\AssetStorage\Model\CreateFolderDto**](../Model/CreateFolderDto.md)| Create operation parameters. | [optional] |
 
@@ -1588,7 +1675,7 @@ try {
 ## `palettesUpdate()`
 
 ```php
-palettesUpdate($id, $tenant_id, $metadata_u_id, $file, $path, $name, $custom_fields): \Aurigma\AssetStorage\Model\PaletteDto
+palettesUpdate($id, $strategy, $tenant_id, $metadata_u_id, $file, $path, $name, $custom_fields): \Aurigma\AssetStorage\Model\PaletteDto
 ```
 
 Updates the specified entity.
@@ -1627,6 +1714,7 @@ $apiInstance = new Aurigma\AssetStorage\Api\PalettesApi(
     $config
 );
 $id = 'id_example'; // string | Entity identifier.
+$strategy = new \Aurigma\AssetStorage\Model\\Aurigma\AssetStorage\Model\ConflictResolvingStrategy(); // \Aurigma\AssetStorage\Model\ConflictResolvingStrategy | Conflict resolving strategy.
 $tenant_id = 56; // int | Tenant ID.
 $metadata_u_id = 'metadata_u_id_example'; // string
 $file = "/path/to/file.txt"; // \SplFileObject | File content.
@@ -1635,7 +1723,7 @@ $name = 'name_example'; // string | Entity name.
 $custom_fields = NULL; // array<string,mixed> | Entity custom attributes.
 
 try {
-    $result = $apiInstance->palettesUpdate($id, $tenant_id, $metadata_u_id, $file, $path, $name, $custom_fields);
+    $result = $apiInstance->palettesUpdate($id, $strategy, $tenant_id, $metadata_u_id, $file, $path, $name, $custom_fields);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PalettesApi->palettesUpdate: ', $e->getMessage(), PHP_EOL;
@@ -1647,6 +1735,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **id** | **string**| Entity identifier. | |
+| **strategy** | [**\Aurigma\AssetStorage\Model\ConflictResolvingStrategy**](../Model/.md)| Conflict resolving strategy. | [optional] |
 | **tenant_id** | **int**| Tenant ID. | [optional] |
 | **metadata_u_id** | **string**|  | [optional] |
 | **file** | **\SplFileObject****\SplFileObject**| File content. | [optional] |
@@ -1674,7 +1763,7 @@ try {
 ## `palettesUpdateFolder()`
 
 ```php
-palettesUpdateFolder($id, $tenant_id, $update_folder_dto): \Aurigma\AssetStorage\Model\FolderDto
+palettesUpdateFolder($id, $strategy, $tenant_id, $update_folder_dto): \Aurigma\AssetStorage\Model\FolderDto
 ```
 
 Updates the specified folder.
@@ -1713,11 +1802,12 @@ $apiInstance = new Aurigma\AssetStorage\Api\PalettesApi(
     $config
 );
 $id = 'id_example'; // string | Folder identifier.
+$strategy = new \Aurigma\AssetStorage\Model\\Aurigma\AssetStorage\Model\ConflictResolvingStrategy(); // \Aurigma\AssetStorage\Model\ConflictResolvingStrategy | Conflict resolving strategy.
 $tenant_id = 56; // int | Tenant ID.
 $update_folder_dto = new \Aurigma\AssetStorage\Model\UpdateFolderDto(); // \Aurigma\AssetStorage\Model\UpdateFolderDto | Operation parameters.
 
 try {
-    $result = $apiInstance->palettesUpdateFolder($id, $tenant_id, $update_folder_dto);
+    $result = $apiInstance->palettesUpdateFolder($id, $strategy, $tenant_id, $update_folder_dto);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PalettesApi->palettesUpdateFolder: ', $e->getMessage(), PHP_EOL;
@@ -1729,6 +1819,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **id** | **string**| Folder identifier. | |
+| **strategy** | [**\Aurigma\AssetStorage\Model\ConflictResolvingStrategy**](../Model/.md)| Conflict resolving strategy. | [optional] |
 | **tenant_id** | **int**| Tenant ID. | [optional] |
 | **update_folder_dto** | [**\Aurigma\AssetStorage\Model\UpdateFolderDto**](../Model/UpdateFolderDto.md)| Operation parameters. | [optional] |
 

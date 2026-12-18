@@ -49,6 +49,12 @@ class ConflictType
 
     public const ID_CONFLICT = 'IdConflict';
 
+    public const COMPETING_OVERWRITE_CONFLICT = 'CompetingOverwriteConflict';
+
+    public const UID_CONFLICT = 'UidConflict';
+
+    public const ALIAS_CONFLICT = 'AliasConflict';
+
     public const GENERAL_CONFLICT = 'GeneralConflict';
 
     /**
@@ -61,6 +67,9 @@ class ConflictType
             self::NAME_CONFLICT,
             self::FOLDER_OVERWRITE_CONFLICT,
             self::ID_CONFLICT,
+            self::COMPETING_OVERWRITE_CONFLICT,
+            self::UID_CONFLICT,
+            self::ALIAS_CONFLICT,
             self::GENERAL_CONFLICT
         ];
     }

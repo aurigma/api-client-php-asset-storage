@@ -12,6 +12,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**privateDesignsBatchUpdateOwner()**](PrivateDesignsApi.md#privateDesignsBatchUpdateOwner) | **POST** /api/storage/v1/private-designs/batch-update-owner | Updates owner for the specified entities and folders. |
 | [**privateDesignsBatchUpdateParentFolder()**](PrivateDesignsApi.md#privateDesignsBatchUpdateParentFolder) | **POST** /api/storage/v1/private-designs/batch-update-parent-folder | Updates parent folder for the specified entities and folders. |
 | [**privateDesignsCopy()**](PrivateDesignsApi.md#privateDesignsCopy) | **POST** /api/storage/v1/private-designs/{id} | Copies the specified entity. |
+| [**privateDesignsCopyFolder()**](PrivateDesignsApi.md#privateDesignsCopyFolder) | **POST** /api/storage/v1/private-designs/folders/{id} | Copies the specified folder. |
 | [**privateDesignsCreate()**](PrivateDesignsApi.md#privateDesignsCreate) | **POST** /api/storage/v1/private-designs | Creates a new entity. |
 | [**privateDesignsCreateFolder()**](PrivateDesignsApi.md#privateDesignsCreateFolder) | **POST** /api/storage/v1/private-designs/folders | Creates a new folder. |
 | [**privateDesignsDelete()**](PrivateDesignsApi.md#privateDesignsDelete) | **DELETE** /api/storage/v1/private-designs/{id} | Deletes the specified entity. |
@@ -674,10 +675,94 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `privateDesignsCopyFolder()`
+
+```php
+privateDesignsCopyFolder($id, $path, $name, $strategy, $tenant_id, $owner_id): \Aurigma\AssetStorage\Model\FolderDto
+```
+
+Copies the specified folder.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: ApiKey
+$config = Aurigma\AssetStorage\Configuration::getDefaultConfiguration()->setApiKey('X-API-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = Aurigma\AssetStorage\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-API-Key', 'Bearer');
+
+// Configure OAuth2 access token for authorization: OAuth2ClientCredentials
+$config = Aurigma\AssetStorage\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+// Configure OAuth2 access token for authorization: OAuth2Code
+$config = Aurigma\AssetStorage\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+// Configure OAuth2 access token for authorization: OAuth2Implicit
+$config = Aurigma\AssetStorage\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+// Configure API key authorization: Bearer
+$config = Aurigma\AssetStorage\Configuration::getDefaultConfiguration()->setApiKey('Authorization', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = Aurigma\AssetStorage\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Authorization', 'Bearer');
+
+
+$apiInstance = new Aurigma\AssetStorage\Api\PrivateDesignsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string | Folder identifier.
+$path = 'path_example'; // string | Desired path.
+$name = 'name_example'; // string | Desired name.
+$strategy = new \Aurigma\AssetStorage\Model\\Aurigma\AssetStorage\Model\ConflictResolvingStrategy(); // \Aurigma\AssetStorage\Model\ConflictResolvingStrategy | Conflict resolving strategy.
+$tenant_id = 56; // int | Tenant ID.
+$owner_id = 'owner_id_example'; // string | Private storage owner identifier.
+
+try {
+    $result = $apiInstance->privateDesignsCopyFolder($id, $path, $name, $strategy, $tenant_id, $owner_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling PrivateDesignsApi->privateDesignsCopyFolder: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **string**| Folder identifier. | |
+| **path** | **string**| Desired path. | [optional] |
+| **name** | **string**| Desired name. | [optional] |
+| **strategy** | [**\Aurigma\AssetStorage\Model\ConflictResolvingStrategy**](../Model/.md)| Conflict resolving strategy. | [optional] |
+| **tenant_id** | **int**| Tenant ID. | [optional] |
+| **owner_id** | **string**| Private storage owner identifier. | [optional] |
+
+### Return type
+
+[**\Aurigma\AssetStorage\Model\FolderDto**](../Model/FolderDto.md)
+
+### Authorization
+
+[ApiKey](../../README.md#ApiKey), [OAuth2ClientCredentials](../../README.md#OAuth2ClientCredentials), [OAuth2Code](../../README.md#OAuth2Code), [OAuth2Implicit](../../README.md#OAuth2Implicit), [Bearer](../../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `privateDesignsCreate()`
 
 ```php
-privateDesignsCreate($file, $path, $name, $tenant_id, $owner_id, $id, $metadata_fonts, $metadata_surfaces, $metadata_print_areas, $metadata_has_data_schema, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_has_toggle_set, $metadata_toggle_set_id, $metadata_toggle_set_name, $metadata_has_palettes, $metadata_palettes, $has_problems, $custom_fields): \Aurigma\AssetStorage\Model\DesignDto
+privateDesignsCreate($file, $path, $name, $strategy, $tenant_id, $owner_id, $id, $metadata_fonts, $metadata_surfaces, $metadata_print_areas, $metadata_has_data_schema, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_has_toggle_set, $metadata_toggle_set_id, $metadata_toggle_set_name, $metadata_has_palettes, $metadata_palettes, $has_problems, $custom_fields): \Aurigma\AssetStorage\Model\DesignDto
 ```
 
 Creates a new entity.
@@ -718,6 +803,7 @@ $apiInstance = new Aurigma\AssetStorage\Api\PrivateDesignsApi(
 $file = "/path/to/file.txt"; // \SplFileObject | File content.
 $path = 'path_example'; // string | Parent folder full path.
 $name = 'name_example'; // string | Entity name.
+$strategy = new \Aurigma\AssetStorage\Model\\Aurigma\AssetStorage\Model\ConflictResolvingStrategy(); // \Aurigma\AssetStorage\Model\ConflictResolvingStrategy | Conflict resolving strategy.
 $tenant_id = 56; // int | Tenant ID.
 $owner_id = 'owner_id_example'; // string | Private storage owner identifier.
 $id = 'id_example'; // string | Desired unique design identifier for a new design.
@@ -736,7 +822,7 @@ $has_problems = True; // bool | Indicates whether design has any problems preven
 $custom_fields = NULL; // array<string,mixed> | Entity custom attributes.
 
 try {
-    $result = $apiInstance->privateDesignsCreate($file, $path, $name, $tenant_id, $owner_id, $id, $metadata_fonts, $metadata_surfaces, $metadata_print_areas, $metadata_has_data_schema, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_has_toggle_set, $metadata_toggle_set_id, $metadata_toggle_set_name, $metadata_has_palettes, $metadata_palettes, $has_problems, $custom_fields);
+    $result = $apiInstance->privateDesignsCreate($file, $path, $name, $strategy, $tenant_id, $owner_id, $id, $metadata_fonts, $metadata_surfaces, $metadata_print_areas, $metadata_has_data_schema, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_has_toggle_set, $metadata_toggle_set_id, $metadata_toggle_set_name, $metadata_has_palettes, $metadata_palettes, $has_problems, $custom_fields);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PrivateDesignsApi->privateDesignsCreate: ', $e->getMessage(), PHP_EOL;
@@ -750,6 +836,7 @@ try {
 | **file** | **\SplFileObject****\SplFileObject**| File content. | |
 | **path** | **string**| Parent folder full path. | |
 | **name** | **string**| Entity name. | |
+| **strategy** | [**\Aurigma\AssetStorage\Model\ConflictResolvingStrategy**](../Model/.md)| Conflict resolving strategy. | [optional] |
 | **tenant_id** | **int**| Tenant ID. | [optional] |
 | **owner_id** | **string**| Private storage owner identifier. | [optional] |
 | **id** | **string**| Desired unique design identifier for a new design. | [optional] |
@@ -787,7 +874,7 @@ try {
 ## `privateDesignsCreateFolder()`
 
 ```php
-privateDesignsCreateFolder($tenant_id, $owner_id, $create_folder_dto): \Aurigma\AssetStorage\Model\FolderDto
+privateDesignsCreateFolder($strategy, $tenant_id, $owner_id, $create_folder_dto): \Aurigma\AssetStorage\Model\FolderDto
 ```
 
 Creates a new folder.
@@ -825,12 +912,13 @@ $apiInstance = new Aurigma\AssetStorage\Api\PrivateDesignsApi(
     new GuzzleHttp\Client(),
     $config
 );
+$strategy = new \Aurigma\AssetStorage\Model\\Aurigma\AssetStorage\Model\ConflictResolvingStrategy(); // \Aurigma\AssetStorage\Model\ConflictResolvingStrategy | Conflict resolving strategy.
 $tenant_id = 56; // int | Tenant ID.
 $owner_id = 'owner_id_example'; // string | Private storage owner identifier.
 $create_folder_dto = new \Aurigma\AssetStorage\Model\CreateFolderDto(); // \Aurigma\AssetStorage\Model\CreateFolderDto | Create operation parameters.
 
 try {
-    $result = $apiInstance->privateDesignsCreateFolder($tenant_id, $owner_id, $create_folder_dto);
+    $result = $apiInstance->privateDesignsCreateFolder($strategy, $tenant_id, $owner_id, $create_folder_dto);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PrivateDesignsApi->privateDesignsCreateFolder: ', $e->getMessage(), PHP_EOL;
@@ -841,6 +929,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
+| **strategy** | [**\Aurigma\AssetStorage\Model\ConflictResolvingStrategy**](../Model/.md)| Conflict resolving strategy. | [optional] |
 | **tenant_id** | **int**| Tenant ID. | [optional] |
 | **owner_id** | **string**| Private storage owner identifier. | [optional] |
 | **create_folder_dto** | [**\Aurigma\AssetStorage\Model\CreateFolderDto**](../Model/CreateFolderDto.md)| Create operation parameters. | [optional] |
@@ -1978,7 +2067,7 @@ void (empty response body)
 ## `privateDesignsUpdate()`
 
 ```php
-privateDesignsUpdate($id, $tenant_id, $owner_id, $metadata_fonts, $metadata_surfaces, $metadata_print_areas, $metadata_has_data_schema, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_has_toggle_set, $metadata_toggle_set_id, $metadata_toggle_set_name, $metadata_has_palettes, $metadata_palettes, $has_problems, $file, $path, $name, $custom_fields): \Aurigma\AssetStorage\Model\DesignDto
+privateDesignsUpdate($id, $strategy, $tenant_id, $owner_id, $metadata_fonts, $metadata_surfaces, $metadata_print_areas, $metadata_has_data_schema, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_has_toggle_set, $metadata_toggle_set_id, $metadata_toggle_set_name, $metadata_has_palettes, $metadata_palettes, $has_problems, $file, $path, $name, $custom_fields): \Aurigma\AssetStorage\Model\DesignDto
 ```
 
 Updates the specified entity.
@@ -2017,6 +2106,7 @@ $apiInstance = new Aurigma\AssetStorage\Api\PrivateDesignsApi(
     $config
 );
 $id = 'id_example'; // string | Entity identifier.
+$strategy = new \Aurigma\AssetStorage\Model\\Aurigma\AssetStorage\Model\ConflictResolvingStrategy(); // \Aurigma\AssetStorage\Model\ConflictResolvingStrategy | Conflict resolving strategy.
 $tenant_id = 56; // int | Tenant ID.
 $owner_id = 'owner_id_example'; // string | Private storage owner identifier.
 $metadata_fonts = array(new \Aurigma\AssetStorage\Model\\Aurigma\AssetStorage\Model\DesignFontMetadata()); // \Aurigma\AssetStorage\Model\DesignFontMetadata[]
@@ -2037,7 +2127,7 @@ $name = 'name_example'; // string | Entity name.
 $custom_fields = NULL; // array<string,mixed> | Entity custom attributes.
 
 try {
-    $result = $apiInstance->privateDesignsUpdate($id, $tenant_id, $owner_id, $metadata_fonts, $metadata_surfaces, $metadata_print_areas, $metadata_has_data_schema, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_has_toggle_set, $metadata_toggle_set_id, $metadata_toggle_set_name, $metadata_has_palettes, $metadata_palettes, $has_problems, $file, $path, $name, $custom_fields);
+    $result = $apiInstance->privateDesignsUpdate($id, $strategy, $tenant_id, $owner_id, $metadata_fonts, $metadata_surfaces, $metadata_print_areas, $metadata_has_data_schema, $metadata_data_schema_id, $metadata_data_schema_name, $metadata_has_toggle_set, $metadata_toggle_set_id, $metadata_toggle_set_name, $metadata_has_palettes, $metadata_palettes, $has_problems, $file, $path, $name, $custom_fields);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PrivateDesignsApi->privateDesignsUpdate: ', $e->getMessage(), PHP_EOL;
@@ -2049,6 +2139,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **id** | **string**| Entity identifier. | |
+| **strategy** | [**\Aurigma\AssetStorage\Model\ConflictResolvingStrategy**](../Model/.md)| Conflict resolving strategy. | [optional] |
 | **tenant_id** | **int**| Tenant ID. | [optional] |
 | **owner_id** | **string**| Private storage owner identifier. | [optional] |
 | **metadata_fonts** | [**\Aurigma\AssetStorage\Model\DesignFontMetadata[]**](../Model/\Aurigma\AssetStorage\Model\DesignFontMetadata.md)|  | [optional] |
@@ -2088,7 +2179,7 @@ try {
 ## `privateDesignsUpdateFolder()`
 
 ```php
-privateDesignsUpdateFolder($id, $tenant_id, $owner_id, $update_folder_dto): \Aurigma\AssetStorage\Model\FolderDto
+privateDesignsUpdateFolder($id, $strategy, $tenant_id, $owner_id, $update_folder_dto): \Aurigma\AssetStorage\Model\FolderDto
 ```
 
 Updates the specified folder.
@@ -2127,12 +2218,13 @@ $apiInstance = new Aurigma\AssetStorage\Api\PrivateDesignsApi(
     $config
 );
 $id = 'id_example'; // string | Folder identifier.
+$strategy = new \Aurigma\AssetStorage\Model\\Aurigma\AssetStorage\Model\ConflictResolvingStrategy(); // \Aurigma\AssetStorage\Model\ConflictResolvingStrategy | Conflict resolving strategy.
 $tenant_id = 56; // int | Tenant ID.
 $owner_id = 'owner_id_example'; // string | Private storage owner identifier.
 $update_folder_dto = new \Aurigma\AssetStorage\Model\UpdateFolderDto(); // \Aurigma\AssetStorage\Model\UpdateFolderDto | Operation parameters.
 
 try {
-    $result = $apiInstance->privateDesignsUpdateFolder($id, $tenant_id, $owner_id, $update_folder_dto);
+    $result = $apiInstance->privateDesignsUpdateFolder($id, $strategy, $tenant_id, $owner_id, $update_folder_dto);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PrivateDesignsApi->privateDesignsUpdateFolder: ', $e->getMessage(), PHP_EOL;
@@ -2144,6 +2236,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **id** | **string**| Folder identifier. | |
+| **strategy** | [**\Aurigma\AssetStorage\Model\ConflictResolvingStrategy**](../Model/.md)| Conflict resolving strategy. | [optional] |
 | **tenant_id** | **int**| Tenant ID. | [optional] |
 | **owner_id** | **string**| Private storage owner identifier. | [optional] |
 | **update_folder_dto** | [**\Aurigma\AssetStorage\Model\UpdateFolderDto**](../Model/UpdateFolderDto.md)| Operation parameters. | [optional] |

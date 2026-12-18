@@ -166,7 +166,7 @@ try {
 ## `previewsGetAll()`
 
 ```php
-previewsGetAll($source_id, $skip, $take, $sorting, $tenant_id): \Aurigma\AssetStorage\Model\PagedOfPreviewDto
+previewsGetAll($source_id, $namespace, $skip, $take, $sorting, $tenant_id): \Aurigma\AssetStorage\Model\PagedOfPreviewDto
 ```
 
 Returns all entities relevant to specified query parameters.
@@ -205,13 +205,14 @@ $apiInstance = new Aurigma\AssetStorage\Api\PreviewsApi(
     $config
 );
 $source_id = 'source_id_example'; // string | Defines preview source filter.
+$namespace = 'namespace_example'; // string | Defines preview namespace.
 $skip = 56; // int | Defines page start offset from beginning of sorted result list.
 $take = 56; // int | Defines page length (how much consequent items of sorted result list should be taken).
 $sorting = 'sorting_example'; // string | Defines sorting order of result list e.g.: \"Title ASC, LastModified DESC\".
 $tenant_id = 56; // int | Tenant ID.
 
 try {
-    $result = $apiInstance->previewsGetAll($source_id, $skip, $take, $sorting, $tenant_id);
+    $result = $apiInstance->previewsGetAll($source_id, $namespace, $skip, $take, $sorting, $tenant_id);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling PreviewsApi->previewsGetAll: ', $e->getMessage(), PHP_EOL;
@@ -223,6 +224,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **source_id** | **string**| Defines preview source filter. | [optional] |
+| **namespace** | **string**| Defines preview namespace. | [optional] |
 | **skip** | **int**| Defines page start offset from beginning of sorted result list. | [optional] |
 | **take** | **int**| Defines page length (how much consequent items of sorted result list should be taken). | [optional] |
 | **sorting** | **string**| Defines sorting order of result list e.g.: \&quot;Title ASC, LastModified DESC\&quot;. | [optional] |

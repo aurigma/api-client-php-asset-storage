@@ -898,6 +898,7 @@ class PreviewsApi
      * Returns all entities relevant to specified query parameters.
      *
      * @param  string $source_id Defines preview source filter. (optional)
+     * @param  string $namespace Defines preview namespace. (optional)
      * @param  int $skip Defines page start offset from beginning of sorted result list. (optional)
      * @param  int $take Defines page length (how much consequent items of sorted result list should be taken). (optional)
      * @param  string $sorting Defines sorting order of result list e.g.: \&quot;Title ASC, LastModified DESC\&quot;. (optional)
@@ -908,9 +909,9 @@ class PreviewsApi
      * @throws \InvalidArgumentException
      * @return \Aurigma\AssetStorage\Model\PagedOfPreviewDto
      */
-    public function previewsGetAll($source_id = null, $skip = null, $take = null, $sorting = null, $tenant_id = null, string $contentType = self::contentTypes['previewsGetAll'][0])
+    public function previewsGetAll($source_id = null, $namespace = null, $skip = null, $take = null, $sorting = null, $tenant_id = null, string $contentType = self::contentTypes['previewsGetAll'][0])
     {
-        list($response) = $this->previewsGetAllWithHttpInfo($source_id, $skip, $take, $sorting, $tenant_id, $contentType);
+        list($response) = $this->previewsGetAllWithHttpInfo($source_id, $namespace, $skip, $take, $sorting, $tenant_id, $contentType);
         return $response;
     }
 
@@ -920,6 +921,7 @@ class PreviewsApi
      * Returns all entities relevant to specified query parameters.
      *
      * @param  string $source_id Defines preview source filter. (optional)
+     * @param  string $namespace Defines preview namespace. (optional)
      * @param  int $skip Defines page start offset from beginning of sorted result list. (optional)
      * @param  int $take Defines page length (how much consequent items of sorted result list should be taken). (optional)
      * @param  string $sorting Defines sorting order of result list e.g.: \&quot;Title ASC, LastModified DESC\&quot;. (optional)
@@ -930,9 +932,9 @@ class PreviewsApi
      * @throws \InvalidArgumentException
      * @return array of \Aurigma\AssetStorage\Model\PagedOfPreviewDto, HTTP status code, HTTP response headers (array of strings)
      */
-    public function previewsGetAllWithHttpInfo($source_id = null, $skip = null, $take = null, $sorting = null, $tenant_id = null, string $contentType = self::contentTypes['previewsGetAll'][0])
+    public function previewsGetAllWithHttpInfo($source_id = null, $namespace = null, $skip = null, $take = null, $sorting = null, $tenant_id = null, string $contentType = self::contentTypes['previewsGetAll'][0])
     {
-        $request = $this->previewsGetAllRequest($source_id, $skip, $take, $sorting, $tenant_id, $contentType);
+        $request = $this->previewsGetAllRequest($source_id, $namespace, $skip, $take, $sorting, $tenant_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1048,6 +1050,7 @@ class PreviewsApi
      * Returns all entities relevant to specified query parameters.
      *
      * @param  string $source_id Defines preview source filter. (optional)
+     * @param  string $namespace Defines preview namespace. (optional)
      * @param  int $skip Defines page start offset from beginning of sorted result list. (optional)
      * @param  int $take Defines page length (how much consequent items of sorted result list should be taken). (optional)
      * @param  string $sorting Defines sorting order of result list e.g.: \&quot;Title ASC, LastModified DESC\&quot;. (optional)
@@ -1057,9 +1060,9 @@ class PreviewsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function previewsGetAllAsync($source_id = null, $skip = null, $take = null, $sorting = null, $tenant_id = null, string $contentType = self::contentTypes['previewsGetAll'][0])
+    public function previewsGetAllAsync($source_id = null, $namespace = null, $skip = null, $take = null, $sorting = null, $tenant_id = null, string $contentType = self::contentTypes['previewsGetAll'][0])
     {
-        return $this->previewsGetAllAsyncWithHttpInfo($source_id, $skip, $take, $sorting, $tenant_id, $contentType)
+        return $this->previewsGetAllAsyncWithHttpInfo($source_id, $namespace, $skip, $take, $sorting, $tenant_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1073,6 +1076,7 @@ class PreviewsApi
      * Returns all entities relevant to specified query parameters.
      *
      * @param  string $source_id Defines preview source filter. (optional)
+     * @param  string $namespace Defines preview namespace. (optional)
      * @param  int $skip Defines page start offset from beginning of sorted result list. (optional)
      * @param  int $take Defines page length (how much consequent items of sorted result list should be taken). (optional)
      * @param  string $sorting Defines sorting order of result list e.g.: \&quot;Title ASC, LastModified DESC\&quot;. (optional)
@@ -1082,10 +1086,10 @@ class PreviewsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function previewsGetAllAsyncWithHttpInfo($source_id = null, $skip = null, $take = null, $sorting = null, $tenant_id = null, string $contentType = self::contentTypes['previewsGetAll'][0])
+    public function previewsGetAllAsyncWithHttpInfo($source_id = null, $namespace = null, $skip = null, $take = null, $sorting = null, $tenant_id = null, string $contentType = self::contentTypes['previewsGetAll'][0])
     {
         $returnType = '\Aurigma\AssetStorage\Model\PagedOfPreviewDto';
-        $request = $this->previewsGetAllRequest($source_id, $skip, $take, $sorting, $tenant_id, $contentType);
+        $request = $this->previewsGetAllRequest($source_id, $namespace, $skip, $take, $sorting, $tenant_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1127,6 +1131,7 @@ class PreviewsApi
      * Create request for operation 'previewsGetAll'
      *
      * @param  string $source_id Defines preview source filter. (optional)
+     * @param  string $namespace Defines preview namespace. (optional)
      * @param  int $skip Defines page start offset from beginning of sorted result list. (optional)
      * @param  int $take Defines page length (how much consequent items of sorted result list should be taken). (optional)
      * @param  string $sorting Defines sorting order of result list e.g.: \&quot;Title ASC, LastModified DESC\&quot;. (optional)
@@ -1136,8 +1141,9 @@ class PreviewsApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function previewsGetAllRequest($source_id = null, $skip = null, $take = null, $sorting = null, $tenant_id = null, string $contentType = self::contentTypes['previewsGetAll'][0])
+    public function previewsGetAllRequest($source_id = null, $namespace = null, $skip = null, $take = null, $sorting = null, $tenant_id = null, string $contentType = self::contentTypes['previewsGetAll'][0])
     {
+
 
 
 
@@ -1156,6 +1162,15 @@ class PreviewsApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $source_id,
             'sourceId', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $namespace,
+            'namespace', // param base name
             'string', // openApiType
             'form', // style
             true, // explode

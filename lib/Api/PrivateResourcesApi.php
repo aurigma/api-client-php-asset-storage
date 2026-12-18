@@ -2142,6 +2142,7 @@ class PrivateResourcesApi
      *
      * @param  \SplFileObject $file File content. (required)
      * @param  string $name Entity name. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $owner_id Private storage owner identifier. (optional)
      * @param  string $id Desired unique identifier for new resource. (optional)
@@ -2157,9 +2158,9 @@ class PrivateResourcesApi
      * @throws \InvalidArgumentException
      * @return \Aurigma\AssetStorage\Model\ResourceDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto|\Aurigma\AssetStorage\Model\ProblemDetails
      */
-    public function privateResourcesCreate($file, $name, $tenant_id = null, $owner_id = null, $id = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $custom_fields = null, string $contentType = self::contentTypes['privateResourcesCreate'][0])
+    public function privateResourcesCreate($file, $name, $strategy = null, $tenant_id = null, $owner_id = null, $id = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $custom_fields = null, string $contentType = self::contentTypes['privateResourcesCreate'][0])
     {
-        list($response) = $this->privateResourcesCreateWithHttpInfo($file, $name, $tenant_id, $owner_id, $id, $namespace, $source_id, $type, $format, $anonymous_access, $custom_fields, $contentType);
+        list($response) = $this->privateResourcesCreateWithHttpInfo($file, $name, $strategy, $tenant_id, $owner_id, $id, $namespace, $source_id, $type, $format, $anonymous_access, $custom_fields, $contentType);
         return $response;
     }
 
@@ -2170,6 +2171,7 @@ class PrivateResourcesApi
      *
      * @param  \SplFileObject $file File content. (required)
      * @param  string $name Entity name. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $owner_id Private storage owner identifier. (optional)
      * @param  string $id Desired unique identifier for new resource. (optional)
@@ -2185,9 +2187,9 @@ class PrivateResourcesApi
      * @throws \InvalidArgumentException
      * @return array of \Aurigma\AssetStorage\Model\ResourceDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto|\Aurigma\AssetStorage\Model\ProblemDetails, HTTP status code, HTTP response headers (array of strings)
      */
-    public function privateResourcesCreateWithHttpInfo($file, $name, $tenant_id = null, $owner_id = null, $id = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $custom_fields = null, string $contentType = self::contentTypes['privateResourcesCreate'][0])
+    public function privateResourcesCreateWithHttpInfo($file, $name, $strategy = null, $tenant_id = null, $owner_id = null, $id = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $custom_fields = null, string $contentType = self::contentTypes['privateResourcesCreate'][0])
     {
-        $request = $this->privateResourcesCreateRequest($file, $name, $tenant_id, $owner_id, $id, $namespace, $source_id, $type, $format, $anonymous_access, $custom_fields, $contentType);
+        $request = $this->privateResourcesCreateRequest($file, $name, $strategy, $tenant_id, $owner_id, $id, $namespace, $source_id, $type, $format, $anonymous_access, $custom_fields, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2409,6 +2411,7 @@ class PrivateResourcesApi
      *
      * @param  \SplFileObject $file File content. (required)
      * @param  string $name Entity name. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $owner_id Private storage owner identifier. (optional)
      * @param  string $id Desired unique identifier for new resource. (optional)
@@ -2423,9 +2426,9 @@ class PrivateResourcesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function privateResourcesCreateAsync($file, $name, $tenant_id = null, $owner_id = null, $id = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $custom_fields = null, string $contentType = self::contentTypes['privateResourcesCreate'][0])
+    public function privateResourcesCreateAsync($file, $name, $strategy = null, $tenant_id = null, $owner_id = null, $id = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $custom_fields = null, string $contentType = self::contentTypes['privateResourcesCreate'][0])
     {
-        return $this->privateResourcesCreateAsyncWithHttpInfo($file, $name, $tenant_id, $owner_id, $id, $namespace, $source_id, $type, $format, $anonymous_access, $custom_fields, $contentType)
+        return $this->privateResourcesCreateAsyncWithHttpInfo($file, $name, $strategy, $tenant_id, $owner_id, $id, $namespace, $source_id, $type, $format, $anonymous_access, $custom_fields, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2440,6 +2443,7 @@ class PrivateResourcesApi
      *
      * @param  \SplFileObject $file File content. (required)
      * @param  string $name Entity name. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $owner_id Private storage owner identifier. (optional)
      * @param  string $id Desired unique identifier for new resource. (optional)
@@ -2454,10 +2458,10 @@ class PrivateResourcesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function privateResourcesCreateAsyncWithHttpInfo($file, $name, $tenant_id = null, $owner_id = null, $id = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $custom_fields = null, string $contentType = self::contentTypes['privateResourcesCreate'][0])
+    public function privateResourcesCreateAsyncWithHttpInfo($file, $name, $strategy = null, $tenant_id = null, $owner_id = null, $id = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $custom_fields = null, string $contentType = self::contentTypes['privateResourcesCreate'][0])
     {
         $returnType = '\Aurigma\AssetStorage\Model\ResourceDto';
-        $request = $this->privateResourcesCreateRequest($file, $name, $tenant_id, $owner_id, $id, $namespace, $source_id, $type, $format, $anonymous_access, $custom_fields, $contentType);
+        $request = $this->privateResourcesCreateRequest($file, $name, $strategy, $tenant_id, $owner_id, $id, $namespace, $source_id, $type, $format, $anonymous_access, $custom_fields, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2500,6 +2504,7 @@ class PrivateResourcesApi
      *
      * @param  \SplFileObject $file File content. (required)
      * @param  string $name Entity name. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $owner_id Private storage owner identifier. (optional)
      * @param  string $id Desired unique identifier for new resource. (optional)
@@ -2514,7 +2519,7 @@ class PrivateResourcesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function privateResourcesCreateRequest($file, $name, $tenant_id = null, $owner_id = null, $id = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $custom_fields = null, string $contentType = self::contentTypes['privateResourcesCreate'][0])
+    public function privateResourcesCreateRequest($file, $name, $strategy = null, $tenant_id = null, $owner_id = null, $id = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $custom_fields = null, string $contentType = self::contentTypes['privateResourcesCreate'][0])
     {
 
         // verify the required parameter 'file' is set
@@ -2544,6 +2549,7 @@ class PrivateResourcesApi
 
 
 
+
         $resourcePath = '/api/storage/v1/private-resources';
         $formParams = [];
         $queryParams = [];
@@ -2551,6 +2557,15 @@ class PrivateResourcesApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $strategy,
+            'strategy', // param base name
+            'ConflictResolvingStrategy', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $tenant_id,
@@ -3091,8 +3106,7 @@ class PrivateResourcesApi
      *
      * Deletes all resources that use a specified namespace.
      *
-     * @param  string $namespace2 namespace2 (required)
-     * @param  string $namespace Namespace value. (optional)
+     * @param  string $namespace Namespace value. (required)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $owner_id Private resources owner identifier. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['privateResourcesDeleteByNamespace'] to see the possible values for this operation
@@ -3101,9 +3115,9 @@ class PrivateResourcesApi
      * @throws \InvalidArgumentException
      * @return void
      */
-    public function privateResourcesDeleteByNamespace($namespace2, $namespace = null, $tenant_id = null, $owner_id = null, string $contentType = self::contentTypes['privateResourcesDeleteByNamespace'][0])
+    public function privateResourcesDeleteByNamespace($namespace, $tenant_id = null, $owner_id = null, string $contentType = self::contentTypes['privateResourcesDeleteByNamespace'][0])
     {
-        $this->privateResourcesDeleteByNamespaceWithHttpInfo($namespace2, $namespace, $tenant_id, $owner_id, $contentType);
+        $this->privateResourcesDeleteByNamespaceWithHttpInfo($namespace, $tenant_id, $owner_id, $contentType);
     }
 
     /**
@@ -3111,8 +3125,7 @@ class PrivateResourcesApi
      *
      * Deletes all resources that use a specified namespace.
      *
-     * @param  string $namespace2 (required)
-     * @param  string $namespace Namespace value. (optional)
+     * @param  string $namespace Namespace value. (required)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $owner_id Private resources owner identifier. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['privateResourcesDeleteByNamespace'] to see the possible values for this operation
@@ -3121,9 +3134,9 @@ class PrivateResourcesApi
      * @throws \InvalidArgumentException
      * @return array of null, HTTP status code, HTTP response headers (array of strings)
      */
-    public function privateResourcesDeleteByNamespaceWithHttpInfo($namespace2, $namespace = null, $tenant_id = null, $owner_id = null, string $contentType = self::contentTypes['privateResourcesDeleteByNamespace'][0])
+    public function privateResourcesDeleteByNamespaceWithHttpInfo($namespace, $tenant_id = null, $owner_id = null, string $contentType = self::contentTypes['privateResourcesDeleteByNamespace'][0])
     {
-        $request = $this->privateResourcesDeleteByNamespaceRequest($namespace2, $namespace, $tenant_id, $owner_id, $contentType);
+        $request = $this->privateResourcesDeleteByNamespaceRequest($namespace, $tenant_id, $owner_id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3182,8 +3195,7 @@ class PrivateResourcesApi
      *
      * Deletes all resources that use a specified namespace.
      *
-     * @param  string $namespace2 (required)
-     * @param  string $namespace Namespace value. (optional)
+     * @param  string $namespace Namespace value. (required)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $owner_id Private resources owner identifier. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['privateResourcesDeleteByNamespace'] to see the possible values for this operation
@@ -3191,9 +3203,9 @@ class PrivateResourcesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function privateResourcesDeleteByNamespaceAsync($namespace2, $namespace = null, $tenant_id = null, $owner_id = null, string $contentType = self::contentTypes['privateResourcesDeleteByNamespace'][0])
+    public function privateResourcesDeleteByNamespaceAsync($namespace, $tenant_id = null, $owner_id = null, string $contentType = self::contentTypes['privateResourcesDeleteByNamespace'][0])
     {
-        return $this->privateResourcesDeleteByNamespaceAsyncWithHttpInfo($namespace2, $namespace, $tenant_id, $owner_id, $contentType)
+        return $this->privateResourcesDeleteByNamespaceAsyncWithHttpInfo($namespace, $tenant_id, $owner_id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3206,8 +3218,7 @@ class PrivateResourcesApi
      *
      * Deletes all resources that use a specified namespace.
      *
-     * @param  string $namespace2 (required)
-     * @param  string $namespace Namespace value. (optional)
+     * @param  string $namespace Namespace value. (required)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $owner_id Private resources owner identifier. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['privateResourcesDeleteByNamespace'] to see the possible values for this operation
@@ -3215,10 +3226,10 @@ class PrivateResourcesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function privateResourcesDeleteByNamespaceAsyncWithHttpInfo($namespace2, $namespace = null, $tenant_id = null, $owner_id = null, string $contentType = self::contentTypes['privateResourcesDeleteByNamespace'][0])
+    public function privateResourcesDeleteByNamespaceAsyncWithHttpInfo($namespace, $tenant_id = null, $owner_id = null, string $contentType = self::contentTypes['privateResourcesDeleteByNamespace'][0])
     {
         $returnType = '';
-        $request = $this->privateResourcesDeleteByNamespaceRequest($namespace2, $namespace, $tenant_id, $owner_id, $contentType);
+        $request = $this->privateResourcesDeleteByNamespaceRequest($namespace, $tenant_id, $owner_id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3246,8 +3257,7 @@ class PrivateResourcesApi
     /**
      * Create request for operation 'privateResourcesDeleteByNamespace'
      *
-     * @param  string $namespace2 (required)
-     * @param  string $namespace Namespace value. (optional)
+     * @param  string $namespace Namespace value. (required)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $owner_id Private resources owner identifier. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['privateResourcesDeleteByNamespace'] to see the possible values for this operation
@@ -3255,16 +3265,15 @@ class PrivateResourcesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function privateResourcesDeleteByNamespaceRequest($namespace2, $namespace = null, $tenant_id = null, $owner_id = null, string $contentType = self::contentTypes['privateResourcesDeleteByNamespace'][0])
+    public function privateResourcesDeleteByNamespaceRequest($namespace, $tenant_id = null, $owner_id = null, string $contentType = self::contentTypes['privateResourcesDeleteByNamespace'][0])
     {
 
-        // verify the required parameter 'namespace2' is set
-        if ($namespace2 === null || (is_array($namespace2) && count($namespace2) === 0)) {
+        // verify the required parameter 'namespace' is set
+        if ($namespace === null || (is_array($namespace) && count($namespace) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $namespace2 when calling privateResourcesDeleteByNamespace'
+                'Missing the required parameter $namespace when calling privateResourcesDeleteByNamespace'
             );
         }
-
 
 
 
@@ -3276,15 +3285,6 @@ class PrivateResourcesApi
         $httpBody = '';
         $multipart = false;
 
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $namespace,
-            'namespace', // param base name
-            'string', // openApiType
-            'form', // style
-            true, // explode
-            false // required
-        ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $tenant_id,
@@ -3306,10 +3306,10 @@ class PrivateResourcesApi
 
 
         // path params
-        if ($namespace2 !== null) {
+        if ($namespace !== null) {
             $resourcePath = str_replace(
                 '{' . 'namespace' . '}',
-                ObjectSerializer::toPathValue($namespace2),
+                ObjectSerializer::toPathValue($namespace),
                 $resourcePath
             );
         }
@@ -6084,6 +6084,7 @@ class PrivateResourcesApi
      * Updates the specified entity.
      *
      * @param  string $id Entity identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $owner_id Private storage owner identifier. (optional)
      * @param  \SplFileObject $file File content. (optional)
@@ -6100,9 +6101,9 @@ class PrivateResourcesApi
      * @throws \InvalidArgumentException
      * @return \Aurigma\AssetStorage\Model\ResourceDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto
      */
-    public function privateResourcesUpdate($id, $tenant_id = null, $owner_id = null, $file = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['privateResourcesUpdate'][0])
+    public function privateResourcesUpdate($id, $strategy = null, $tenant_id = null, $owner_id = null, $file = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['privateResourcesUpdate'][0])
     {
-        list($response) = $this->privateResourcesUpdateWithHttpInfo($id, $tenant_id, $owner_id, $file, $namespace, $source_id, $type, $format, $anonymous_access, $name, $custom_fields, $contentType);
+        list($response) = $this->privateResourcesUpdateWithHttpInfo($id, $strategy, $tenant_id, $owner_id, $file, $namespace, $source_id, $type, $format, $anonymous_access, $name, $custom_fields, $contentType);
         return $response;
     }
 
@@ -6112,6 +6113,7 @@ class PrivateResourcesApi
      * Updates the specified entity.
      *
      * @param  string $id Entity identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $owner_id Private storage owner identifier. (optional)
      * @param  \SplFileObject $file File content. (optional)
@@ -6128,9 +6130,9 @@ class PrivateResourcesApi
      * @throws \InvalidArgumentException
      * @return array of \Aurigma\AssetStorage\Model\ResourceDto|\Aurigma\AssetStorage\Model\ProblemDetails|\Aurigma\AssetStorage\Model\ConflictDto, HTTP status code, HTTP response headers (array of strings)
      */
-    public function privateResourcesUpdateWithHttpInfo($id, $tenant_id = null, $owner_id = null, $file = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['privateResourcesUpdate'][0])
+    public function privateResourcesUpdateWithHttpInfo($id, $strategy = null, $tenant_id = null, $owner_id = null, $file = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['privateResourcesUpdate'][0])
     {
-        $request = $this->privateResourcesUpdateRequest($id, $tenant_id, $owner_id, $file, $namespace, $source_id, $type, $format, $anonymous_access, $name, $custom_fields, $contentType);
+        $request = $this->privateResourcesUpdateRequest($id, $strategy, $tenant_id, $owner_id, $file, $namespace, $source_id, $type, $format, $anonymous_access, $name, $custom_fields, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6316,6 +6318,7 @@ class PrivateResourcesApi
      * Updates the specified entity.
      *
      * @param  string $id Entity identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $owner_id Private storage owner identifier. (optional)
      * @param  \SplFileObject $file File content. (optional)
@@ -6331,9 +6334,9 @@ class PrivateResourcesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function privateResourcesUpdateAsync($id, $tenant_id = null, $owner_id = null, $file = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['privateResourcesUpdate'][0])
+    public function privateResourcesUpdateAsync($id, $strategy = null, $tenant_id = null, $owner_id = null, $file = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['privateResourcesUpdate'][0])
     {
-        return $this->privateResourcesUpdateAsyncWithHttpInfo($id, $tenant_id, $owner_id, $file, $namespace, $source_id, $type, $format, $anonymous_access, $name, $custom_fields, $contentType)
+        return $this->privateResourcesUpdateAsyncWithHttpInfo($id, $strategy, $tenant_id, $owner_id, $file, $namespace, $source_id, $type, $format, $anonymous_access, $name, $custom_fields, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6347,6 +6350,7 @@ class PrivateResourcesApi
      * Updates the specified entity.
      *
      * @param  string $id Entity identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $owner_id Private storage owner identifier. (optional)
      * @param  \SplFileObject $file File content. (optional)
@@ -6362,10 +6366,10 @@ class PrivateResourcesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function privateResourcesUpdateAsyncWithHttpInfo($id, $tenant_id = null, $owner_id = null, $file = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['privateResourcesUpdate'][0])
+    public function privateResourcesUpdateAsyncWithHttpInfo($id, $strategy = null, $tenant_id = null, $owner_id = null, $file = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['privateResourcesUpdate'][0])
     {
         $returnType = '\Aurigma\AssetStorage\Model\ResourceDto';
-        $request = $this->privateResourcesUpdateRequest($id, $tenant_id, $owner_id, $file, $namespace, $source_id, $type, $format, $anonymous_access, $name, $custom_fields, $contentType);
+        $request = $this->privateResourcesUpdateRequest($id, $strategy, $tenant_id, $owner_id, $file, $namespace, $source_id, $type, $format, $anonymous_access, $name, $custom_fields, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6407,6 +6411,7 @@ class PrivateResourcesApi
      * Create request for operation 'privateResourcesUpdate'
      *
      * @param  string $id Entity identifier. (required)
+     * @param  \Aurigma\AssetStorage\Model\ConflictResolvingStrategy $strategy Conflict resolving strategy. (optional)
      * @param  int $tenant_id Tenant ID. (optional)
      * @param  string $owner_id Private storage owner identifier. (optional)
      * @param  \SplFileObject $file File content. (optional)
@@ -6422,7 +6427,7 @@ class PrivateResourcesApi
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function privateResourcesUpdateRequest($id, $tenant_id = null, $owner_id = null, $file = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['privateResourcesUpdate'][0])
+    public function privateResourcesUpdateRequest($id, $strategy = null, $tenant_id = null, $owner_id = null, $file = null, $namespace = null, $source_id = null, $type = null, $format = null, $anonymous_access = null, $name = null, $custom_fields = null, string $contentType = self::contentTypes['privateResourcesUpdate'][0])
     {
 
         // verify the required parameter 'id' is set
@@ -6431,6 +6436,7 @@ class PrivateResourcesApi
                 'Missing the required parameter $id when calling privateResourcesUpdate'
             );
         }
+
 
 
 
@@ -6453,6 +6459,15 @@ class PrivateResourcesApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $strategy,
+            'strategy', // param base name
+            'ConflictResolvingStrategy', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $tenant_id,
